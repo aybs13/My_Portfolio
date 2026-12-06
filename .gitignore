@@ -27,3 +27,8 @@ yarn-error.log*
 
 Server/node_modules
 Server/config.js
+# vite
+/dist
+
+# cadangan sebelum migrasi Vite
+backup-sebelum-vite.zip

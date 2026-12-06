@@ -1,51 +1,27 @@
-# 🌐 ReactJS Portfolio
+# Ayub Rantesalu — Portfolio
 
-👋 **Hello! I'm @aybs13**  
-A Full-Stack JavaScript enthusiast, currently diving into ES6, Next.js, and exploring the exciting world of Web3. Welcome to my personal portfolio, showcasing my GitHub projects, technical skills, and resume!
+Personal portfolio built with **React 18 + Vite**, React Bootstrap, and a white–purple theme.
 
----
+## Menjalankan
 
-## 🚀 Tech Stack
+```bash
+npm install
+npm run dev       # mode pengembangan  -> http://localhost:5173
+npm run build     # build produksi ke folder dist/
+npm run preview   # mencoba hasil build
+```
 
-Built using:
-- 🛠️ **VSCode**
-- ⚛️ **React.js**
-- 🟢 **Node.js**
-- 🌐 **Express.js**
-- 🎨 **CSS3**
+## Struktur
 
----
+- `src/components/Home` — halaman utama
+- `src/components/About` — tentang saya, skillset, kalender kontribusi GitHub
+- `src/components/Projects/Projects.jsx` — daftar proyek (tambah proyek cukup dengan menambah satu objek di `PROYEK`)
+- `src/components/Resume` — pratinjau & unduh CV (`src/Assets/AyubCV.pdf`)
+- `src/components/Socials.jsx` — daftar media sosial (dipakai di Home & Footer)
+- `src/style.css` — seluruh tema warna
 
-## ✨ Features
+## Deploy
 
-- **📄 Multi-Page Layout**  
-    Organized sections to highlight various aspects of my work.
-
-- **🎨 Styled with React-Bootstrap & CSS**  
-    Customizable colors for a unique look and feel.
-
-- **📱 Fully Responsive**  
-    Optimized for all devices, ensuring a seamless user experience.
-
----
-
-## 🛠️ Getting Started
-
-1. **Clone this repository**  
-    Make sure **Node.js** and **Git** are installed globally.
-
-2. **Installation**  
-    Install the required dependencies:
-    npm install
-
-3. **Run the Application**
-    Start the development server:
-    npm start
-
-## The app will run in development mode. Open http://localhost:3000 to view it in your browser. The page will automatically reload if you make edits.
-
-##    📫 Contact
-##    📧 Email: ayubrantesalu7@gmail.com
-##    🔗 Portfolio: aybs13 GitHub
-
-##    Thanks for visiting! ✨ Let's connect and build something amazing together!
+Hasil `npm run build` ada di folder `dist/` dan bisa diunggah ke Vercel, Netlify, atau GitHub Pages.
+Karena memakai React Router, atur *rewrite* semua path ke `index.html`
+(di Vercel/Netlify ini otomatis untuk proyek Vite).
