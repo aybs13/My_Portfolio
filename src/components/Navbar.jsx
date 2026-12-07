@@ -4,8 +4,7 @@ import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
-import { AiFillGithub, AiOutlineHome, AiOutlineFundProjectionScreen, AiOutlineUser } from "react-icons/ai";
-import { CgFileDocument } from "react-icons/cg";
+import { BsEnvelope } from "react-icons/bs";
 
 function NavBar() {
   const [expand, updateExpanded] = useState(false);
@@ -26,8 +25,8 @@ function NavBar() {
     <Navbar expanded={expand} fixed="top" expand="md" className={navColour ? "sticky" : "navbar"}>
       <Container>
         <Navbar.Brand as={Link} to="/" className="d-flex brand" onClick={tutup}>
-          <span className="brand-lambang">AR</span>
-          <span className="brand-teks">Ayub Rantesalu</span>
+          <span className="brand-prompt">&gt;_</span>
+          <span className="brand-teks">Ayub.R</span>
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="responsive-navbar-nav"
@@ -41,27 +40,27 @@ function NavBar() {
           <Nav className="ms-auto" defaultActiveKey="#home">
             <Nav.Item>
               <Nav.Link as={Link} to="/" onClick={tutup}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
+                <span className="nav-prompt">&gt;_</span>Home
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
               <Nav.Link as={Link} to="/about" onClick={tutup}>
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> About
+                <span className="nav-prompt">&gt;_</span>About
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
               <Nav.Link as={Link} to="/project" onClick={tutup}>
-                <AiOutlineFundProjectionScreen style={{ marginBottom: "2px" }} /> Projects
+                <span className="nav-prompt">&gt;_</span>Projects
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
               <Nav.Link as={Link} to="/resume" onClick={tutup}>
-                <CgFileDocument style={{ marginBottom: "2px" }} /> Resume
+                <span className="nav-prompt">&gt;_</span>Resume
               </Nav.Link>
             </Nav.Item>
             <Nav.Item className="fork-btn">
-              <Button href="https://github.com/aybs13" target="_blank" rel="noreferrer" className="fork-btn-inner">
-                <AiFillGithub style={{ fontSize: "1.2em" }} /> GitHub
+              <Button href="mailto:ayubrantesalu7@gmail.com" className="fork-btn-inner">
+                <BsEnvelope /> Initialize_Contact()
               </Button>
             </Nav.Item>
           </Nav>

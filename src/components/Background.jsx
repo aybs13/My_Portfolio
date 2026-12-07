@@ -1,17 +1,17 @@
 import React from "react";
+import NetworkBG from "./NetworkBG";
 
 /**
- * Latar putih-ungu untuk seluruh halaman. Menggantikan tsParticles yang
- * menggambar 160 titik di kanvas setiap frame. Bercak di sini hanya
- * digeser pelan dengan transform (diproses GPU), jadi nyaris tanpa beban.
+ * Latar seluruh halaman: gradasi putih-ungu lembut (CSS, tanpa beban) +
+ * jaringan titik di canvas (lihat NetworkBG.jsx).
  */
 function Background() {
   return (
     <div className="bg-latar" aria-hidden="true">
       <span className="bg-bercak bg-bercak-1" />
       <span className="bg-bercak bg-bercak-2" />
-      <span className="bg-bercak bg-bercak-3" />
       <span className="bg-kisi" />
+      <NetworkBG />
     </div>
   );
 }

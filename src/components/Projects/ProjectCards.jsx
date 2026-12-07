@@ -21,8 +21,14 @@ function ProjectCards(props) {
       <Card className="project-card-view">
         <Card.Img variant="top" src={props.imgPath} alt={props.title} loading="lazy" />
         <Card.Body>
-          <Card.Title>{props.title}</Card.Title>
+          <Card.Title>&gt; {props.title}</Card.Title>
+          {props.kategori && <span className="modul-kategori">{props.kategori}</span>}
           {props.description && <Card.Text>{props.description}</Card.Text>}
+          {props.tags && (
+            <div className="chip-baris">
+              {props.tags.map((t) => <span className="chip chip-kecil" key={t}>{t}</span>)}
+            </div>
+          )}
           <div className="project-tombol">
             {/* Tombol hanya muncul bila tautannya ada */}
             {props.ghLink && (

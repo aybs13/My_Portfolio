@@ -7,6 +7,7 @@ import Background from "./components/Background";
 import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import Reveal3D from "./components/Reveal3D";
+import SysStatus from "./components/SysStatus";
 
 // Halaman selain Home dimuat saat dibuka saja, sehingga muatan awal lebih ringan.
 // Resume membawa pdf.js yang besar, jadi tidak ikut di halaman pertama.
@@ -40,6 +41,7 @@ function App() {
           </Routes>
         </Suspense>
         <Footer />
+        <SysStatus />
       </div>
     </Router>
   );

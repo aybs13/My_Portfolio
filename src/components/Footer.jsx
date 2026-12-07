@@ -8,10 +8,10 @@ function Footer() {
     <Container fluid className="footer">
       <Row>
         <Col md="4" className="footer-copywright">
-          <h3>Designed and Developed by Ayub Rantesalu</h3>
+          <h3>&gt;_ Designed &amp; built by Ayub Rantesalu</h3>
         </Col>
         <Col md="4" className="footer-copywright">
-          <h3>Copyright © {year} Aybs13</h3>
+          <h3>© {year} aybs13 · all systems operational</h3>
         </Col>
         <Col md="4" className="footer-body">
           <ul className="footer-icons">
