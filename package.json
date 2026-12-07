@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "bootstrap": "^5.3.3",
     "react": "^18.3.1",
     "react-bootstrap": "^2.10.5",
@@ -22,6 +24,7 @@
     "typewriter-effect": "^2.21.0"
   },
   "devDependencies": {
+    "@fullhuman/postcss-purgecss": "^9.1.0",
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^6.0.0"
   }

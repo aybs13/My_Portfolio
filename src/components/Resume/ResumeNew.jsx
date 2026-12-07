@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Container, Row } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import { AiOutlineDownload } from "react-icons/ai";
+import { useLang } from "../../i18n";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -14,6 +15,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 ).toString();
 
 function ResumeNew() {
+  const { t } = useLang();
   const [width, setWidth] = useState(1200);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ function ResumeNew() {
     <Row style={{ justifyContent: "center", position: "relative" }}>
       <Button variant="primary" href={pdf} target="_blank" download="Ayub-Rantesalu-CV.pdf" style={{ maxWidth: "250px" }}>
         <AiOutlineDownload />
-        &nbsp;Download CV
+        &nbsp;{t("resume.unduh")}
       </Button>
     </Row>
   );
@@ -43,7 +45,7 @@ function ResumeNew() {
           <Document
             file={pdf}
             className="d-flex justify-content-center"
-            loading={<p className="section-lead">Loading CV…</p>}
+            loading={<p className="section-lead">{t("resume.muat")}</p>}
           >
             <Page pageNumber={1} width={lebarHalaman} />
           </Document>

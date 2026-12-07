@@ -102,8 +102,20 @@ function NetworkBG() {
     };
 
     ukur();
-    gambar();
-    if (!diam) raf = requestAnimationFrame(langkah);
+    // Mulai setelah halaman selesai dimuat & peramban senggang, supaya tidak
+    // berebut CPU dengan tampilan pertama (mengurangi Total Blocking Time).
+    let idle = 0;
+    const mulai = () => {
+      gambar();
+      if (!diam && jalan) raf = requestAnimationFrame(langkah);
+    };
+    const tunggu = () => {
+      idle = "requestIdleCallback" in window
+        ? window.requestIdleCallback(mulai, { timeout: 1500 })
+        : window.setTimeout(mulai, 600);
+    };
+    if (document.readyState === "complete") tunggu();
+    else window.addEventListener("load", tunggu, { once: true });
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVis);
@@ -111,6 +123,8 @@ function NetworkBG() {
     return () => {
       jalan = false;
       cancelAnimationFrame(raf);
+      if (idle) ("cancelIdleCallback" in window ? window.cancelIdleCallback(idle) : clearTimeout(idle));
+      window.removeEventListener("load", tunggu);
       clearTimeout(tunda);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);

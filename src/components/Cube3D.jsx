@@ -93,7 +93,7 @@ function Cube3D({ onRoll }) {
       ref={panggung}
       className="kubus-panggung"
       onClick={() => lempar.current()}
-      aria-label="Lempar dadu teknologi"
+      aria-label="JavaScript Solidity React Node.js Next.js Python — roll the tech dice"
       title="Klik untuk melempar dadu"
     >
       <div className="kubus" ref={kubus}>

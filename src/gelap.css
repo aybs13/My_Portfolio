@@ -18,7 +18,7 @@
 }
 .tombol-mode:hover { transform: rotate(-14deg); background: rgba(106, 72, 230, 0.16); }
 html[data-mode="gelap"] .tombol-mode { color: #fcd34d; background: rgba(252, 211, 77, 0.1); border-color: rgba(252, 211, 77, 0.3); }
-@media (max-width: 767px) { .nav-mode { padding: 10px 0; justify-content: center; } }
+@media (max-width: 991px) { .nav-mode { padding: 10px 0; justify-content: center; } }
 
 /* transisi warna singkat hanya saat tombol ditekan */
 html.ganti-mode body, html.ganti-mode body * {
@@ -57,7 +57,7 @@ html[data-mode="gelap"] .sticky {
   box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   html[data-mode="gelap"] .navbar, html[data-mode="gelap"] .sticky { background-color: rgba(14, 11, 30, 0.97) !important; }
 }
 html[data-mode="gelap"] .navbar-nav .nav-link { color: var(--redup) !important; }
@@ -114,7 +114,7 @@ html[data-mode="gelap"] .sertif-lightbox { background: rgba(5, 3, 14, 0.85); }
 
 /* menu HP yang sedang terbuka diberi latar solid agar isi halaman di
    belakangnya tidak tembus terlihat (berlaku untuk kedua mode) */
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .navbar:has(.navbar-collapse.show), .navbar:has(.navbar-collapse.collapsing) {
     background-color: #ffffff !important;
     box-shadow: 0 18px 40px -20px rgba(76, 46, 170, 0.5) !important;

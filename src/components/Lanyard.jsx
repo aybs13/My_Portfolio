@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
-import foto from "../Assets/profil.webp";
+import foto from "../Assets/profil-kartu.webp";
+import { useLang } from "../i18n";
 
 /**
  * Kartu ID yang tergantung di tali (lanyard) — bisa ditarik BEBAS ke segala
@@ -17,6 +18,7 @@ const TAMBAT_X = 64;     // jarak kiri/kanan titik tambat dari tengah
 const K = 60, REDAM = 7; // kekakuan pegas & redaman
 
 function Lanyard() {
+  const { t } = useLang();
   const panggung = useRef(null);
   const ayun = useRef(null);
   const kartu = useRef(null);
@@ -149,7 +151,7 @@ function Lanyard() {
           <div className="lk-barcode" aria-hidden="true" />
         </div>
       </div>
-      <p className="lanyard-petunjuk">&lt; drag me anywhere /&gt;</p>
+      <p className="lanyard-petunjuk">{t("hero.drag")}</p>
     </div>
   );
 }

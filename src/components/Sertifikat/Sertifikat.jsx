@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Container } from "react-bootstrap";
 import { BsAward, BsPatchCheck, BsX, BsBoxArrowUpRight } from "react-icons/bs";
 import { SERTIFIKAT } from "../../data/sertifikat";
+import { useLang } from "../../i18n";
 
 /**
  * Halaman sertifikat bergaya terminal.
@@ -10,6 +11,7 @@ import { SERTIFIKAT } from "../../data/sertifikat";
  * - Tombol "verify_credential" bila tautan verifikasi tersedia.
  */
 function Sertifikat() {
+  const { t } = useLang();
   const [filter, setFilter] = useState("All");
   const [buka, setBuka] = useState(null);
 
@@ -38,7 +40,7 @@ function Sertifikat() {
           /Certifi<strong className="purple">cates</strong>
         </h1>
         <p className="section-lead">
-          $ ls ./certificates &nbsp;·&nbsp; {SERTIFIKAT.length} credential{SERTIFIKAT.length === 1 ? "" : "s"} found
+          $ ls ./certificates &nbsp;·&nbsp; {SERTIFIKAT.length} {t("sertif.lead")}
         </p>
 
         {kategori.length > 2 && (
@@ -52,7 +54,7 @@ function Sertifikat() {
                 className={`sertif-filter-btn ${filter === k ? "aktif" : ""}`}
                 onClick={() => setFilter(k)}
               >
-                {k}
+                {k === "All" ? t("sertif.semua") : k}
               </button>
             ))}
           </div>
@@ -62,8 +64,8 @@ function Sertifikat() {
           <div className="sertif-kosong kartu-kaca muncul-3d">
             <BsAward className="sertif-kosong-ikon" />
             <p className="kaca-label">// certificates.loading…</p>
-            <h3>Certificates are being uploaded.</h3>
-            <p>Check back soon — verified credentials will appear here.</p>
+            <h3>{t("sertif.kosong.h")}</h3>
+            <p>{t("sertif.kosong.p")}</p>
           </div>
         ) : (
           <div className="sertif-grid">
@@ -74,8 +76,8 @@ function Sertifikat() {
                 style={{ "--tunda": `${(i % 3) * 100}ms` }}
               >
                 <button type="button" className="sertif-gambar" onClick={() => setBuka(s)} aria-label={`Lihat sertifikat ${s.judul}`}>
-                  <img src={s.gambar} alt={s.judul} loading="lazy" />
-                  <span className="sertif-perbesar">view_full()</span>
+                  <img src={s.thumb || s.gambar} alt={s.judul} loading="lazy" />
+                  <span className="sertif-perbesar">{t("sertif.lihat")}</span>
                 </button>
                 <div className="sertif-isi">
                   <span className="modul-kategori">{s.kategori}</span>
@@ -91,7 +93,7 @@ function Sertifikat() {
                   )}
                   {s.tautan && (
                     <a className="modul-tautan" href={s.tautan} target="_blank" rel="noreferrer">
-                      <BsBoxArrowUpRight /> verify_credential →
+                      <BsBoxArrowUpRight /> {t("sertif.verif")}
                     </a>
                   )}
                 </div>

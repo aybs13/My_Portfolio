@@ -100,6 +100,7 @@ button:focus {
 /* ---------- Navbar ---------- */
 .navbar {
   position: fixed !important;
+  z-index: 1030 !important; /* selalu di atas konten (termasuk lanyard yang menjulur ke atas) */
   transition: background-color 0.3s ease, box-shadow 0.3s ease !important;
   padding: 0.5rem 2rem !important;
   font-size: 1.05rem !important;
@@ -183,7 +184,7 @@ button:focus {
   opacity: 0.9 !important;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .navbar,
   .sticky {
     padding: 0.7rem 1.2rem !important;
@@ -207,7 +208,7 @@ button:focus {
 .nav-link {
   padding: 0.8rem 1rem !important;
 }
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .nav-link {
     padding: 0.7rem 1rem !important;
   }
@@ -771,7 +772,7 @@ button:focus {
    Monospace untuk judul/label, latar jaringan canvas, lanyard, widget status.
    ========================================================================== */
 :root {
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --kaca: rgba(255, 255, 255, 0.78);
 }
 
@@ -1376,3 +1377,82 @@ html[data-mode="gelap"] .kontak-status { color: #4ade80; }
 @media (max-width: 767px) {
   .lanyard-ayun { width: 240px; margin-left: -120px; }
 }
+
+/* ---------- Tombol bahasa EN/ID ---------- */
+.nav-mode { gap: 8px; }
+.tombol-bahasa {
+  display: inline-flex; padding: 3px; border-radius: 12px;
+  background: rgba(106, 72, 230, 0.08); border: 1px solid rgba(106, 72, 230, 0.25);
+}
+.tombol-bahasa button {
+  border: 0; background: transparent; cursor: pointer;
+  font-family: var(--mono); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em;
+  color: var(--redup); padding: 5px 9px; border-radius: 9px; transition: background 0.2s, color 0.2s;
+}
+.tombol-bahasa button.aktif { background: var(--ungu); color: #fff; }
+html[data-mode="gelap"] .tombol-bahasa { background: rgba(139, 108, 255, 0.12); border-color: rgba(167, 139, 250, 0.3); }
+
+/* ---------- Tautan proyek ---------- */
+.modul-tautan-baris { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: auto; padding-top: 12px; }
+.modul-tautan-baris .modul-tautan { margin-top: 0; padding-top: 0; }
+.project-tombol .btn-studi { background: transparent !important; color: var(--ungu) !important; border: 1.5px solid rgba(106, 72, 230, 0.45) !important; }
+.project-tombol .btn-studi:hover { background: var(--ungu) !important; color: #fff !important; }
+
+/* ---------- Halaman studi kasus ---------- */
+.studi-section { padding-top: 120px; padding-bottom: 40px; }
+.studi { max-width: 980px; text-align: left; }
+.studi-kembali { font-family: var(--mono); font-size: 0.85rem; font-weight: 700; color: var(--ungu); text-decoration: none; }
+.studi-kembali:hover { color: var(--ungu-2); }
+.studi-kepala { margin: 22px 0 26px; }
+.studi-kepala h1 {
+  font-family: var(--mono); font-weight: 800; letter-spacing: -0.03em; color: var(--tinta);
+  font-size: clamp(1.7rem, 4vw, 2.7rem); line-height: 1.15; margin: 8px 0 14px;
+}
+.studi-ringkas { font-size: 1.12rem; line-height: 1.75; color: var(--redup); max-width: 760px; }
+.studi-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; }
+.studi-peran { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.85rem; color: var(--tinta); }
+.studi-peran svg { color: var(--ungu); }
+.studi-aksi { display: flex; gap: 10px; flex-wrap: wrap; }
+.studi-hero {
+  margin: 0 0 34px; border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--garis); box-shadow: var(--bayang); background: var(--lav-2);
+}
+.studi-hero img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.studi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 14px; }
+.studi-grid h2 { font-family: var(--mono); font-weight: 800; font-size: 1.15rem; color: var(--tinta); margin-bottom: 10px; }
+.studi-grid p:last-child { color: var(--redup); line-height: 1.75; margin: 0; }
+.studi-blok { margin-top: 34px; }
+.studi-blok .judul-terminal { margin-bottom: 16px; font-size: 1.25rem; }
+.studi-daftar { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.studi-daftar li {
+  position: relative; padding: 14px 18px 14px 44px; border-radius: 14px;
+  background: var(--kaca); border: 1px solid var(--garis); color: var(--redup); line-height: 1.7;
+}
+.studi-daftar li::before {
+  content: "▸"; position: absolute; left: 18px; top: 14px; color: var(--ungu); font-weight: 800;
+}
+.studi-tantangan li::before { content: "✓"; }
+.studi-galeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 34px; }
+.studi-galeri figure { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--garis); background: var(--kaca); box-shadow: var(--bayang); }
+.studi-galeri img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.studi-galeri figcaption { font-family: var(--mono); font-size: 0.76rem; color: var(--redup); padding: 10px 14px; }
+.studi-lain { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.studi-lain-gambar img { object-fit: cover; object-position: top; }
+@media (max-width: 767px) {
+  .studi-section { padding-top: 96px; }
+  .studi-grid { grid-template-columns: 1fr; }
+}
+
+/* laptop kecil: menu rapat, tombol kontak cukup ikon */
+@media (min-width: 992px) and (max-width: 1239px) {
+  .navbar-nav .nav-link { padding: 0.8rem 0.6rem !important; font-size: 0.86rem !important; }
+  .fork-btn-inner .kontak-label { display: none; }
+  .fork-btn-inner { padding: 8px 11px !important; }
+}
+.tombol-bahasa { background: #f3efff; }
+.tombol-mode { background: #f3efff !important; }
+html[data-mode="gelap"] .tombol-bahasa { background: #1b1538; }
+html[data-mode="gelap"] .tombol-mode { background: #2a2210 !important; }
+
+.lanyard-petunjuk { color: var(--ungu) !important; opacity: 1 !important; }
+html[data-mode="gelap"] .lanyard-petunjuk { color: #b39dff !important; }

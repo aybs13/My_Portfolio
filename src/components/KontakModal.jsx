@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useLang } from "../i18n";
 import { BsEnvelope, BsGoogle, BsClipboard, BsCheck2, BsX, BsLinkedin, BsInstagram } from "react-icons/bs";
 
 /**
@@ -17,6 +18,7 @@ const SUBJEK = "Hello Ayub — from your portfolio";
 const GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(SUBJEK)}`;
 
 function KontakModal() {
+  const { t } = useLang();
   const [buka, setBuka] = useState(false);
   const [disalin, setDisalin] = useState(false);
   const tutupRef = useRef(null);
@@ -60,7 +62,7 @@ function KontakModal() {
   return (
     <div className="kontak-modal" role="dialog" aria-modal="true" aria-labelledby="kontak-judul" onClick={() => setBuka(false)}>
       <div className="kontak-panel" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="kontak-tutup" onClick={() => setBuka(false)} aria-label="Tutup" ref={tutupRef}>
+        <button type="button" className="kontak-tutup" onClick={() => setBuka(false)} aria-label={t("kontak.tutup")} ref={tutupRef}>
           <BsX />
         </button>
         <p className="kaca-label">$ connect --with ayub</p>
@@ -73,10 +75,10 @@ function KontakModal() {
 
         <div className="kontak-pilihan">
           <a href={GMAIL} target="_blank" rel="noreferrer" className="kontak-opsi utama">
-            <BsGoogle /> <span>Write in Gmail</span>
+            <BsGoogle /> <span>{t("kontak.gmail")}</span>
           </a>
           <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(SUBJEK)}`} className="kontak-opsi">
-            <BsEnvelope /> <span>Mail app</span>
+            <BsEnvelope /> <span>{t("kontak.mail")}</span>
           </a>
           <a href="https://www.linkedin.com/in/ayub-rantesalu-106361307/" target="_blank" rel="noreferrer" className="kontak-opsi">
             <BsLinkedin /> <span>LinkedIn</span>

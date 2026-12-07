@@ -11,9 +11,9 @@ import { PROYEK } from "../../data/proyek";
 import { SERTIFIKAT } from "../../data/sertifikat";
 import { bukaKontak } from "../KontakModal";
 import cv from "../../Assets/AyubCV.pdf";
+import { useLang, Html } from "../../i18n";
 
 const NAMA = "Ayub Rantesalu";
-const EMAIL = "ayubrantesalu7@gmail.com";
 
 // Sertifikat di beranda: satu per kategori (yang terbaru), maksimal 4,
 // supaya bidang dan penerbitnya bervariasi.
@@ -24,18 +24,27 @@ const SERTIF_UNGGULAN = SERTIFIKAT.filter(
 const PENGALAMAN = [
   {
     judul: "AI Website Generator for MSMEs",
-    tempat: "@Final Project (Tugas Akhir)",
-    isi: "Built a Next.js + TypeScript app that turns a short business form into a full company-profile website, using the Claude API with schema validation, automatic retries, and 10 design themes.",
+    tempat: { en: "@Final Project (Thesis)", id: "@Tugas Akhir" },
+    isi: {
+      en: "Built a Next.js + TypeScript app that turns a short business form into a full company-profile website: a language model fills a validated schema with automatic retries, rendered with 10 design themes.",
+      id: "Membangun aplikasi Next.js + TypeScript yang mengubah formulir singkat tentang usaha menjadi website profil lengkap: model bahasa mengisi skema tervalidasi dengan pengulangan otomatis, ditampilkan dengan 10 tema desain.",
+    },
   },
   {
     judul: "Solana NFT Marketplace",
-    tempat: "@Freelance Project",
-    isi: "Developed and maintained the back-end of a decentralized NFT marketplace on Solana, integrating blockchain APIs for minting, buying, and selling, with Context API keeping the UI in sync in real time.",
+    tempat: { en: "@Freelance Project", id: "@Proyek Freelance" },
+    isi: {
+      en: "Developed and maintained the back-end of a decentralized NFT marketplace on Solana, integrating blockchain APIs for minting, buying, and selling, with Context API keeping the UI in sync in real time.",
+      id: "Mengembangkan dan memelihara back-end NFT marketplace terdesentralisasi di Solana, mengintegrasikan API blockchain untuk mencetak, membeli, dan menjual NFT, dengan Context API yang menjaga tampilan tetap sinkron secara real-time.",
+    },
   },
   {
     judul: "Full Stack Developer — Virtual Tour Web App",
-    tempat: "@Freelance Project",
-    isi: "Built and deployed an immersive virtual tour with React and Next.js: interactive maps, hotspots and info panels, lazy-loaded media for fast loading, and custom API integrations for dynamic content.",
+    tempat: { en: "@Freelance Project", id: "@Proyek Freelance" },
+    isi: {
+      en: "Built and deployed an immersive virtual tour with React and Next.js: interactive maps, hotspots and info panels, lazy-loaded media for fast loading, and custom API integrations for dynamic content.",
+      id: "Membangun dan men-deploy tur virtual imersif dengan React dan Next.js: peta interaktif, hotspot dan panel informasi, media yang dimuat secara lazy agar cepat, serta integrasi API untuk konten dinamis.",
+    },
   },
 ];
 
@@ -45,10 +54,13 @@ const KEAHLIAN = [
 ];
 
 const BAHASA = [
-  ["English", "Fluent"],
-  ["Indonesian", "Intermediate"],
-  ["Chinese Mandarin", "Basic"],
+  [{ en: "English", id: "Inggris" }, "lv.fluent"],
+  [{ en: "Indonesian", id: "Indonesia" }, "lv.native"],
+  [{ en: "Chinese Mandarin", id: "Mandarin" }, "lv.basic"],
 ];
+
+// Galeri beranda: proyek yang punya studi kasus tampil lebih dulu.
+const GALERI = [...PROYEK.filter((x) => x.slug), ...PROYEK.filter((x) => !x.slug)].slice(0, 4);
 
 const ARSENAL = [
   { judul: "Front_End", Ikon: TbCode, isi: "React, Next.js, TypeScript, JavaScript, Tailwind CSS, Bootstrap, Vite" },
@@ -86,6 +98,7 @@ function Home() {
   // sisi dadu terakhir yang muncul saat dadu di Technical_Arsenal dilempar
   const [dadu, setDadu] = useState(null);
   const onRoll = useCallback((sisi) => setDadu(sisi), []);
+  const { t, p: pilih, lang } = useLang();
 
   return (
     <section className="beranda">
@@ -98,13 +111,9 @@ function Home() {
             <NamaDiketik />
           </h1>
           <div className="hero-peran muncul-3d" style={{ "--tunda": "160ms" }}>
-            <Type />
+            <Type key={lang} />
           </div>
-          <p className="hero-teks muncul-3d" style={{ "--tunda": "220ms" }}>
-            Full-stack web developer focused on <b>Next.js, React, PHP and JavaScript</b>, with a
-            cybersecurity background in penetration testing. I build secure, scalable web apps and
-            explore Web3 — from NFT marketplaces to AI-powered tools.
-          </p>
+          <Html k="hero.teks" as="p" className="hero-teks muncul-3d" style={{ "--tunda": "220ms" }} />
           <div className="chip-baris muncul-3d" style={{ "--tunda": "280ms" }}>
             <span className="chip">@aybs_pl</span>
             <span className="chip">⌖ Node: Rantepao, Toraja</span>
@@ -128,11 +137,11 @@ function Home() {
           <div>
             <JudulSeksi Ikon={BsBriefcase}>$ Work_Experience</JudulSeksi>
             <ol className="timeline">
-              {PENGALAMAN.map((p, i) => (
-                <li key={p.judul} className="muncul-3d" style={{ "--tunda": `${i * 90}ms` }}>
-                  <h3>{p.judul}</h3>
-                  <span className="timeline-tempat">{p.tempat}</span>
-                  <p>{p.isi}</p>
+              {PENGALAMAN.map((x, i) => (
+                <li key={x.judul} className="muncul-3d" style={{ "--tunda": `${i * 90}ms` }}>
+                  <h3>{x.judul}</h3>
+                  <span className="timeline-tempat">{pilih(x.tempat)}</span>
+                  <p>{pilih(x.isi)}</p>
                 </li>
               ))}
             </ol>
@@ -140,17 +149,17 @@ function Home() {
           <div>
             <JudulSeksi Ikon={BsTerminal}>$ Skills_Log</JudulSeksi>
             <div className="kartu-kaca muncul-3d">
-              <p className="kaca-label">// core_skills</p>
+              <p className="kaca-label">{t("skills.core")}</p>
               <div className="chip-baris">
                 {KEAHLIAN.map((k) => <span className="chip" key={k}>{k}</span>)}
               </div>
             </div>
             <div className="kartu-kaca muncul-3d" style={{ "--tunda": "100ms" }}>
-              <p className="kaca-label">// languages</p>
+              <p className="kaca-label">{t("skills.lang")}</p>
               {BAHASA.map(([b, lv]) => (
-                <div className="bahasa" key={b}>
-                  <span>{b}</span>
-                  <span className="bahasa-lv">{lv}</span>
+                <div className="bahasa" key={b.en}>
+                  <span>{pilih(b)}</span>
+                  <span className="bahasa-lv">{t(lv)}</span>
                 </div>
               ))}
             </div>
@@ -168,9 +177,9 @@ function Home() {
             <Cube3D onRoll={onRoll} />
             <p className="dadu-hasil" aria-live="polite">
               {dadu ? (
-                <>&gt; rolled: <b>{dadu.label}</b> → {ARSENAL[dadu.arsenal].judul}</>
+                <>&gt; {t("dadu.hasil")}: <b>{dadu.label}</b> → {ARSENAL[dadu.arsenal].judul}</>
               ) : (
-                <>&lt; click the dice /&gt;</>
+                <>{t("dadu.klik")}</>
               )}
             </p>
           </div>
@@ -195,23 +204,30 @@ function Home() {
       <Container className="seksi" id="projects">
         <JudulSeksi Ikon={BsLayers}>/Gallery_Modules</JudulSeksi>
         <div className="galeri">
-          {PROYEK.slice(0, 4).map((p, i) => (
-            <article className="modul muncul-3d" key={p.title} style={{ "--tunda": `${(i % 2) * 110}ms` }}>
+          {GALERI.map((x, i) => (
+            <article className="modul muncul-3d" key={x.title} style={{ "--tunda": `${(i % 2) * 110}ms` }}>
               <div className="modul-gambar">
-                <img src={p.imgPath} alt={p.title} loading="lazy" />
+                <img src={x.imgPath} alt={x.title} loading="lazy" />
               </div>
               <div className="modul-isi">
-                <h3>&gt; {p.title}</h3>
-                <span className="modul-kategori">{p.kategori}</span>
-                <p>{p.description}</p>
+                <h3>&gt; {x.title}</h3>
+                <span className="modul-kategori">{pilih(x.kategori)}</span>
+                <p>{pilih(x.description)}</p>
                 <div className="chip-baris">
-                  {p.tags.map((t) => <span className="chip chip-kecil" key={t}>{t}</span>)}
+                  {x.tags.map((tag) => <span className="chip chip-kecil" key={tag}>{tag}</span>)}
                 </div>
-                {p.ghLink && (
-                  <a className="modul-tautan" href={p.ghLink} target="_blank" rel="noreferrer">
-                    <BsGithub /> source_code →
-                  </a>
-                )}
+                <div className="modul-tautan-baris">
+                  {x.slug && (
+                    <Link className="modul-tautan" to={`/project/${x.slug}`}>
+                      <BsLayers /> {t("galeri.studi")}
+                    </Link>
+                  )}
+                  {x.ghLink && (
+                    <a className="modul-tautan" href={x.ghLink} target="_blank" rel="noreferrer">
+                      <BsGithub /> {t("galeri.kode")}
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}
@@ -227,7 +243,7 @@ function Home() {
       <Container className="seksi" id="certificates">
         <JudulSeksi Ikon={BsAward}>/Certificates_Log</JudulSeksi>
         <div className="sertif-ringkas muncul-3d">
-          <span className="sertif-total"><b>{SERTIFIKAT.length}</b> verified credentials</span>
+          <span className="sertif-total"><b>{SERTIFIKAT.length}</b> {t("sertif.total")}</span>
           <div className="chip-baris">
             {Object.entries(
               SERTIFIKAT.reduce((acc, s) => ({ ...acc, [s.kategori]: (acc[s.kategori] || 0) + 1 }), {})
@@ -240,7 +256,7 @@ function Home() {
           {SERTIF_UNGGULAN.map((s, i) => (
             <Link to="/sertifikat" className="sertif-mini muncul-3d" key={s.judul} style={{ "--tunda": `${i * 90}ms` }}>
               <div className="sertif-mini-gambar">
-                <img src={s.gambar} alt={s.judul} loading="lazy" />
+                <img src={s.thumb || s.gambar} alt={s.judul} loading="lazy" />
               </div>
               <div className="sertif-mini-isi">
                 <span className="modul-kategori">{s.kategori}</span>
@@ -261,8 +277,8 @@ function Home() {
       <Container className="seksi" id="contact">
         <div className="kontak muncul-3d">
           <p className="kaca-label">$ connect --with ayub</p>
-          <h2>Let's build something <span className="ungu-gradasi">secure &amp; fast</span>.</h2>
-          <p className="kontak-teks">Open for freelance projects, collaboration, or just a chat about web, security and Web3.</p>
+          <Html k="kontak.judul" as="h2" />
+          <p className="kontak-teks">{t("kontak.teks")}</p>
           <div className="hero-aksi tengah">
             <button type="button" onClick={bukaKontak} className="tombol-utama"><BsEnvelope /> Initialize_Contact()</button>
           </div>

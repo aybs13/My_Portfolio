@@ -1,15 +1,13 @@
 import React from "react";
 import Typewriter from "typewriter-effect";
+import { useLang } from "../../i18n";
 
 function Type() {
+  const { t } = useLang();
   return (
     <Typewriter
       options={{
-        strings: [
-          "Full-Stack Developer | Next.js · React",
-          "Cyber Security | Penetration Testing",
-          "Web3 Explorer | Solidity · Solana",
-        ],
+        strings: t("type"),
         autoStart: true,
         loop: true,
         delay: 45,

@@ -1,5 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from "react";
-import Preloader from "./components/Pre";
+import React, { lazy, Suspense } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home/Home";
 import Footer from "./components/Footer";
@@ -9,6 +8,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import Reveal3D from "./components/Reveal3D";
 import SysStatus from "./components/SysStatus";
 import KontakModal from "./components/KontakModal";
+import { LangProvider } from "./i18n";
 
 // Halaman selain Home dimuat saat dibuka saja, sehingga muatan awal lebih ringan.
 // Resume membawa pdf.js yang besar, jadi tidak ikut di halaman pertama.
@@ -16,20 +16,15 @@ const About = lazy(() => import("./components/About/About"));
 const Projects = lazy(() => import("./components/Projects/Projects"));
 const Resume = lazy(() => import("./components/Resume/ResumeNew"));
 const Sertifikat = lazy(() => import("./components/Sertifikat/Sertifikat"));
+const StudiKasus = lazy(() => import("./components/Projects/StudiKasus"));
 
 function App() {
-  const [load, updateLoad] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => updateLoad(false), 700);
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
+    <LangProvider>
     <Router>
-      <Preloader load={load} />
       <Background />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
+      <div className="App" id="scroll">
         <Navbar />
         <ScrollToTop />
         <Reveal3D />
@@ -37,6 +32,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/project" element={<Projects />} />
+            <Route path="/project/:slug" element={<StudiKasus />} />
             <Route path="/about" element={<About />} />
             <Route path="/sertifikat" element={<Sertifikat />} />
             <Route path="/resume" element={<Resume />} />
@@ -48,6 +44,7 @@ function App() {
         <KontakModal />
       </div>
     </Router>
+    </LangProvider>
   );
 }
 

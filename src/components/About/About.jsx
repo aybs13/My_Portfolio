@@ -5,6 +5,7 @@ import Techstack from "./Techstack";
 import Aboutcard from "./AboutCard";
 import laptopImg from "../../Assets/about-ilustrasi.webp";
 import Toolstack from "./Toolstack";
+import { Html } from "../../i18n";
 
 function About() {
   return (
@@ -19,9 +20,7 @@ function About() {
               paddingBottom: "50px",
             }}
           >
-            <h1 style={{ fontSize: "2.1em", paddingBottom: "20px" }}>
-              Know Who <strong className="purple">I'M</strong>
-            </h1>
+            <Html k="about.judul" as="h1" style={{ fontSize: "2.1em", paddingBottom: "20px" }} />
             <div className="muncul-3d"><Aboutcard /></div>
           </Col>
           <Col
@@ -32,15 +31,11 @@ function About() {
             <img src={laptopImg} alt="about" className="img-fluid" loading="lazy" />
           </Col>
         </Row>
-        <h1 className="project-heading muncul-3d">
-          Professional <strong className="purple">Skillset </strong>
-        </h1>
+        <Html k="about.skill" as="h1" className="project-heading muncul-3d" />
 
         <Techstack />
 
-        <h1 className="project-heading muncul-3d">
-          <strong className="purple">Tools</strong> I use
-        </h1>
+        <Html k="about.tools" as="h1" className="project-heading muncul-3d" />
         <Toolstack />
 
         <Github />
