@@ -42,6 +42,10 @@ function NetworkBG() {
 
     const gambar = () => {
       ctx.clearRect(0, 0, w, h);
+      // warna titik & garis mengikuti mode (lebih terang di mode gelap)
+      const g = document.documentElement.dataset.mode === "gelap";
+      const W = g ? "167,139,250" : "106,72,230";
+      const W2 = g ? "196,176,255" : "143,111,255";
       for (let i = 0; i < titik.length; i++) {
         const a = titik[i];
         for (let j = i + 1; j < titik.length; j++) {
@@ -49,7 +53,7 @@ function NetworkBG() {
           const dx = a.x - b.x, dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < JARAK * JARAK) {
-            ctx.strokeStyle = `rgba(106,72,230,${0.16 * (1 - Math.sqrt(d2) / JARAK)})`;
+            ctx.strokeStyle = `rgba(${W},${(g ? 0.2 : 0.16) * (1 - Math.sqrt(d2) / JARAK)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -60,13 +64,13 @@ function NetworkBG() {
         const kx = a.x - kursor.x, ky = a.y - kursor.y;
         const k2 = kx * kx + ky * ky;
         if (k2 < 190 * 190) {
-          ctx.strokeStyle = `rgba(143,111,255,${0.35 * (1 - Math.sqrt(k2) / 190)})`;
+          ctx.strokeStyle = `rgba(${W2},${0.35 * (1 - Math.sqrt(k2) / 190)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(kursor.x, kursor.y);
           ctx.stroke();
         }
-        ctx.fillStyle = "rgba(106,72,230,0.45)";
+        ctx.fillStyle = `rgba(${W},${g ? 0.55 : 0.45})`;
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();

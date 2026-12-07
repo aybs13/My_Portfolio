@@ -684,7 +684,6 @@ button:focus {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  animation: kubusPutar 16s linear infinite;
   will-change: transform;
 }
 @keyframes kubusPutar {
@@ -1193,4 +1192,187 @@ button:focus {
   font-weight: 700;
   border-radius: 10px !important;
   padding: 8px 16px;
+}
+
+/* ---------- Halaman sertifikat ---------- */
+.sertif-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 26px 0 6px; }
+.sertif-filter-btn {
+  font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
+  padding: 7px 14px; border-radius: 10px; cursor: pointer;
+  color: var(--ungu); background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(106, 72, 230, 0.25);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.sertif-filter-btn:hover { transform: translateY(-2px); }
+.sertif-filter-btn.aktif { background: var(--ungu); color: #fff; border-color: var(--ungu); }
+.sertif-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px; margin-top: 30px; text-align: left;
+}
+.sertif-kartu {
+  background: var(--kaca); border: 1px solid var(--garis); border-radius: 18px;
+  box-shadow: var(--bayang); overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.sertif-kartu:hover { transform: translateY(-6px); border-color: rgba(106, 72, 230, 0.45); box-shadow: 0 34px 60px -30px rgba(106, 72, 230, 0.6); }
+.sertif-gambar {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
+  aspect-ratio: 1.414 / 1; background: var(--lav-2); overflow: hidden;
+  border-bottom: 1px solid var(--garis);
+}
+.sertif-gambar img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.6s; }
+.sertif-kartu:hover .sertif-gambar img { transform: scale(1.04); }
+.sertif-perbesar {
+  position: absolute; right: 10px; bottom: 10px;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 700; color: #fff;
+  padding: 5px 10px; border-radius: 8px; background: rgba(29, 23, 51, 0.75);
+  opacity: 0; transform: translateY(6px); transition: opacity 0.25s, transform 0.25s;
+}
+.sertif-kartu:hover .sertif-perbesar { opacity: 1; transform: none; }
+.sertif-isi { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.sertif-isi h3 { font-family: var(--mono); font-size: 1rem; font-weight: 800; color: var(--tinta); margin: 0; line-height: 1.4; }
+.sertif-penerbit { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--redup); font-size: 0.88rem; margin: 2px 0 8px; }
+.sertif-penerbit svg { color: var(--ungu); }
+.sertif-kosong { max-width: 560px; margin: 40px auto 0; padding: 44px 28px; text-align: center; }
+.sertif-kosong-ikon { font-size: 2.6rem; color: var(--ungu); margin-bottom: 10px; }
+.sertif-kosong h3 { font-family: var(--mono); font-weight: 800; font-size: 1.15rem; color: var(--tinta); }
+.sertif-kosong p:last-child { color: var(--redup); margin: 6px 0 0; }
+
+.sertif-lightbox {
+  position: fixed; inset: 0; z-index: 2000;
+  display: grid; place-items: center; padding: 24px;
+  background: rgba(20, 14, 44, 0.78);
+  animation: sertifMasuk 0.25s ease-out;
+}
+.sertif-lightbox figure { position: relative; margin: 0; max-width: min(1000px, 94vw); }
+.sertif-lightbox img { width: 100%; max-height: 80vh; object-fit: contain; border-radius: 14px; background: #fff; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7); }
+.sertif-lightbox figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; color: #fff; text-align: center; font-family: var(--mono); }
+.sertif-lightbox figcaption span { color: #c9b8ff; font-size: 0.82rem; }
+.sertif-tutup {
+  position: absolute; top: -14px; right: -14px; width: 38px; height: 38px;
+  border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: #fff; color: var(--ungu); font-size: 1.5rem; cursor: pointer;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.5);
+}
+@keyframes sertifMasuk { from { opacity: 0; } }
+@media (max-width: 767px) { .sertif-grid { grid-template-columns: 1fr; } }
+.sertif-section { min-height: calc(100vh - 80px); }
+.sertif-gambar { background: #fff; }
+.sertif-gambar img { object-fit: contain; object-position: center; }
+
+/* ---------- Sertifikat di beranda ---------- */
+.sertif-ringkas {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  margin: -8px 0 22px; text-align: left;
+}
+.sertif-total { font-family: var(--mono); font-size: 0.9rem; color: var(--redup); }
+.sertif-total b { color: var(--ungu); font-size: 1.4rem; margin-right: 4px; }
+.sertif-beranda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; text-align: left; }
+.sertif-mini {
+  display: flex; flex-direction: column; text-decoration: none; overflow: hidden;
+  background: var(--kaca); border: 1px solid var(--garis); border-radius: 16px; box-shadow: var(--bayang);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.sertif-mini:hover { transform: translateY(-6px) rotateX(3deg); border-color: rgba(106, 72, 230, 0.45); box-shadow: 0 30px 50px -28px rgba(106, 72, 230, 0.6); }
+.sertif-mini-gambar { aspect-ratio: 1.414 / 1; background: #fff; border-bottom: 1px solid var(--garis); overflow: hidden; }
+.sertif-mini-gambar img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.5s; }
+.sertif-mini:hover .sertif-mini-gambar img { transform: scale(1.05); }
+.sertif-mini-isi { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
+.sertif-mini-isi h3 {
+  font-family: var(--mono); font-size: 0.86rem; font-weight: 800; color: var(--tinta); line-height: 1.45; margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.sertif-mini-isi p { display: flex; align-items: center; gap: 5px; margin: 4px 0 0; font-size: 0.78rem; color: var(--redup); }
+.sertif-mini-isi p svg { color: var(--ungu); flex-shrink: 0; }
+@media (max-width: 991px) { .sertif-beranda { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .sertif-beranda { grid-template-columns: 1fr 1fr; gap: 12px; } .sertif-mini-isi { padding: 10px 12px 12px; } }
+
+/* ---------- Dadu yang bisa dilempar ---------- */
+.kubus-panggung {
+  display: block; padding: 0; border: 0; background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.kubus-panggung:focus-visible { outline: 3px dashed var(--ungu); outline-offset: 28px; border-radius: 30px; }
+.kubus-panggung:hover .kubus-sisi { border-color: rgba(106, 72, 230, 0.5); }
+.kubus-panggung.melempar { animation: melayang 7s ease-in-out infinite, daduLompat 1.3s cubic-bezier(.2, .8, .3, 1); }
+@keyframes daduLompat {
+  0% { scale: 1; }
+  25% { scale: 1.14; }
+  60% { scale: 0.96; }
+  100% { scale: 1; }
+}
+.arsenal-kubus { flex-direction: column; gap: 70px; }
+.dadu-hasil {
+  font-family: var(--mono); font-size: 0.85rem; color: var(--redup); margin: 0; min-height: 1.4em; text-align: center;
+}
+.dadu-hasil b { color: var(--ungu); }
+.kartu-arsenal[data-sorot] {
+  border-color: var(--ungu);
+  box-shadow: 0 0 0 3px rgba(106, 72, 230, 0.18), 0 30px 50px -26px rgba(106, 72, 230, 0.65);
+  transform: translateY(-6px);
+}
+.kartu-arsenal[data-sorot] .arsenal-ikon { transform: rotateY(360deg); }
+@media (max-width: 767px) { .arsenal-kubus { gap: 56px; } }
+
+/* ---------- Panel kontak ---------- */
+button.tombol-utama { border: 0; cursor: pointer; }
+.kontak-modal {
+  position: fixed; inset: 0; z-index: 2100; display: grid; place-items: center; padding: 20px;
+  background: rgba(20, 14, 44, 0.55); animation: sertifMasuk 0.2s ease-out;
+}
+.kontak-panel {
+  position: relative; width: min(440px, 100%); padding: 30px 26px 26px; text-align: center;
+  border-radius: 22px; background: #fff; border: 1px solid var(--garis);
+  box-shadow: 0 40px 80px -30px rgba(40, 20, 110, 0.6);
+  animation: kontakNaik 0.3s cubic-bezier(.16, 1, .3, 1);
+}
+@keyframes kontakNaik { from { transform: translateY(16px) scale(0.98); opacity: 0; } }
+.kontak-panel h3 { font-family: var(--mono); font-weight: 800; font-size: 1.3rem; color: var(--tinta); margin: 0 0 18px; }
+.kontak-tutup {
+  position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 10px;
+  border: 1px solid var(--garis); background: transparent; color: var(--redup); font-size: 1.4rem;
+  display: grid; place-items: center; cursor: pointer;
+}
+.kontak-tutup:hover { color: var(--ungu); }
+.kontak-email {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 16px; border-radius: 12px; cursor: pointer;
+  font-family: var(--mono); font-size: 0.88rem; font-weight: 700; color: var(--ungu);
+  background: rgba(106, 72, 230, 0.07); border: 1.5px dashed rgba(106, 72, 230, 0.4);
+  transition: background 0.2s;
+}
+.kontak-email:hover { background: rgba(106, 72, 230, 0.13); }
+.kontak-email span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kontak-status { font-family: var(--mono); font-size: 0.75rem; color: #16a34a; margin: 6px 0 12px; min-height: 1.2em; }
+.kontak-pilihan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kontak-opsi {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 12px; border-radius: 12px; text-decoration: none;
+  font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
+  color: var(--ungu); background: transparent; border: 1px solid rgba(106, 72, 230, 0.3);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.kontak-opsi:hover { background: var(--ungu); color: #fff; transform: translateY(-2px); }
+.kontak-opsi.utama { grid-column: 1 / -1; color: #fff; background: linear-gradient(120deg, var(--ungu), var(--ungu-2)); border: 0; padding: 13px; }
+html[data-mode="gelap"] .kontak-panel { background: #161131; }
+html[data-mode="gelap"] .kontak-modal { background: rgba(4, 2, 12, 0.7); }
+html[data-mode="gelap"] .kontak-status { color: #4ade80; }
+
+/* ---------- Lanyard bebas ditarik (fisika pegas 2D) ---------- */
+.lanyard-panggung { display: block; position: relative; }
+.lanyard-tali {
+  position: absolute; left: 50%; top: 0; width: 1px; height: 1px;
+  overflow: visible; pointer-events: none; z-index: 1;
+}
+.lanyard-tali path { stroke: url(#tali); }
+.lanyard-ayun {
+  position: absolute; top: 0; left: 50%;
+  width: 270px; margin-left: -135px;
+  transform-origin: 50% 0;
+  z-index: 2;
+}
+.lanyard-klip { margin: -6px auto 0; }
+.lanyard-petunjuk { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; }
+@media (max-width: 767px) {
+  .lanyard-ayun { width: 240px; margin-left: -120px; }
 }

@@ -5,6 +5,8 @@
   <link rel="icon" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#6a48e6" />
+  <!-- Pasang mode gelap/terang sebelum halaman tampil (tanpa kilatan putih). -->
+  <script>try{var m=localStorage.getItem("mode");if(m!=="gelap"&&m!=="terang")m=matchMedia("(prefers-color-scheme: dark)").matches?"gelap":"terang";document.documentElement.dataset.mode=m;if(m==="gelap")document.querySelector('meta[name="theme-color"]').setAttribute("content","#0c0a1a")}catch(e){}</script>
   <title>Ayub Rantesalu | Portfolio</title>
   <meta name="description" content="Portfolio of Ayub Rantesalu — Full-Stack Web Developer, Cybersecurity Enthusiast, and Web3 Explorer." />
   <meta name="author" content="Ayub Rantesalu" />

@@ -5,6 +5,8 @@ import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
 import { BsEnvelope } from "react-icons/bs";
+import TombolMode from "./TombolMode";
+import { bukaKontak } from "./KontakModal";
 
 function NavBar() {
   const [expand, updateExpanded] = useState(false);
@@ -54,12 +56,20 @@ function NavBar() {
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
+              <Nav.Link as={Link} to="/sertifikat" onClick={tutup}>
+                <span className="nav-prompt">&gt;_</span>Certificates
+              </Nav.Link>
+            </Nav.Item>
+            <Nav.Item>
               <Nav.Link as={Link} to="/resume" onClick={tutup}>
                 <span className="nav-prompt">&gt;_</span>Resume
               </Nav.Link>
             </Nav.Item>
+            <Nav.Item className="nav-mode">
+              <TombolMode />
+            </Nav.Item>
             <Nav.Item className="fork-btn">
-              <Button href="mailto:ayubrantesalu7@gmail.com" className="fork-btn-inner">
+              <Button onClick={() => { tutup(); bukaKontak(); }} className="fork-btn-inner">
                 <BsEnvelope /> Initialize_Contact()
               </Button>
             </Nav.Item>

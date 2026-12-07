@@ -1,17 +1,25 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { BsBriefcase, BsTerminal, BsLayers, BsGrid3X3Gap, BsEnvelope, BsGithub, BsDownload } from "react-icons/bs";
+import { BsBriefcase, BsTerminal, BsLayers, BsGrid3X3Gap, BsEnvelope, BsGithub, BsDownload, BsAward, BsPatchCheck } from "react-icons/bs";
 import { TbCode, TbServer2, TbCurrencyEthereum, TbShieldLock } from "react-icons/tb";
 import Type from "./Type";
 import Lanyard from "../Lanyard";
 import Cube3D from "../Cube3D";
 import { SOSIAL } from "../Socials";
 import { PROYEK } from "../../data/proyek";
+import { SERTIFIKAT } from "../../data/sertifikat";
+import { bukaKontak } from "../KontakModal";
 import cv from "../../Assets/AyubCV.pdf";
 
 const NAMA = "Ayub Rantesalu";
 const EMAIL = "ayubrantesalu7@gmail.com";
+
+// Sertifikat di beranda: satu per kategori (yang terbaru), maksimal 4,
+// supaya bidang dan penerbitnya bervariasi.
+const SERTIF_UNGGULAN = SERTIFIKAT.filter(
+  (s, i, arr) => arr.findIndex((x) => x.kategori === s.kategori) === i
+).slice(0, 4);
 
 const PENGALAMAN = [
   {
@@ -75,6 +83,10 @@ function JudulSeksi({ Ikon, children, tengah }) {
 }
 
 function Home() {
+  // sisi dadu terakhir yang muncul saat dadu di Technical_Arsenal dilempar
+  const [dadu, setDadu] = useState(null);
+  const onRoll = useCallback((sisi) => setDadu(sisi), []);
+
   return (
     <section className="beranda">
       {/* ---------- HERO ---------- */}
@@ -153,11 +165,23 @@ function Home() {
         </JudulSeksi>
         <div className="arsenal">
           <div className="arsenal-kubus">
-            <Cube3D />
+            <Cube3D onRoll={onRoll} />
+            <p className="dadu-hasil" aria-live="polite">
+              {dadu ? (
+                <>&gt; rolled: <b>{dadu.label}</b> → {ARSENAL[dadu.arsenal].judul}</>
+              ) : (
+                <>&lt; click the dice /&gt;</>
+              )}
+            </p>
           </div>
           <div className="arsenal-grid">
             {ARSENAL.map(({ judul, Ikon, isi }, i) => (
-              <div className="kartu-arsenal muncul-3d" key={judul} style={{ "--tunda": `${i * 90}ms` }}>
+              <div
+                className="kartu-arsenal muncul-3d"
+                data-sorot={dadu && dadu.arsenal === i ? "1" : undefined}
+                key={judul}
+                style={{ "--tunda": `${i * 90}ms` }}
+              >
                 <Ikon className="arsenal-ikon" />
                 <h3>{judul}</h3>
                 <p>{isi}</p>
@@ -199,6 +223,40 @@ function Home() {
         </div>
       </Container>
 
+      {/* ---------- SERTIFIKAT ---------- */}
+      <Container className="seksi" id="certificates">
+        <JudulSeksi Ikon={BsAward}>/Certificates_Log</JudulSeksi>
+        <div className="sertif-ringkas muncul-3d">
+          <span className="sertif-total"><b>{SERTIFIKAT.length}</b> verified credentials</span>
+          <div className="chip-baris">
+            {Object.entries(
+              SERTIFIKAT.reduce((acc, s) => ({ ...acc, [s.kategori]: (acc[s.kategori] || 0) + 1 }), {})
+            ).map(([k, n]) => (
+              <span className="chip chip-kecil" key={k}>{k} · {n}</span>
+            ))}
+          </div>
+        </div>
+        <div className="sertif-beranda">
+          {SERTIF_UNGGULAN.map((s, i) => (
+            <Link to="/sertifikat" className="sertif-mini muncul-3d" key={s.judul} style={{ "--tunda": `${i * 90}ms` }}>
+              <div className="sertif-mini-gambar">
+                <img src={s.gambar} alt={s.judul} loading="lazy" />
+              </div>
+              <div className="sertif-mini-isi">
+                <span className="modul-kategori">{s.kategori}</span>
+                <h3>{s.judul}</h3>
+                <p><BsPatchCheck /> {s.penerbit} · {s.tanggal}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="tengah-aksi muncul-3d">
+          <Link to="/sertifikat" className="tombol-garis">
+            <BsAward /> View_All_Certificates({SERTIFIKAT.length})
+          </Link>
+        </div>
+      </Container>
+
       {/* ---------- KONTAK ---------- */}
       <Container className="seksi" id="contact">
         <div className="kontak muncul-3d">
@@ -206,7 +264,7 @@ function Home() {
           <h2>Let's build something <span className="ungu-gradasi">secure &amp; fast</span>.</h2>
           <p className="kontak-teks">Open for freelance projects, collaboration, or just a chat about web, security and Web3.</p>
           <div className="hero-aksi tengah">
-            <a href={`mailto:${EMAIL}`} className="tombol-utama"><BsEnvelope /> Initialize_Contact()</a>
+            <button type="button" onClick={bukaKontak} className="tombol-utama"><BsEnvelope /> Initialize_Contact()</button>
           </div>
           <ul className="kontak-sosial">
             {SOSIAL.map(({ nama, href, Ikon }) => (

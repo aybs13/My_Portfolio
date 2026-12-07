@@ -1,0 +1,127 @@
+/* ==========================================================================
+   MODE GELAP
+   Aktif bila <html data-mode="gelap"> (dipasang skrip di index.html dan tombol
+   di navbar). Sebagian besar warna mengikuti variabel di style.css, jadi di
+   sini cukup mengganti variabel + permukaan yang warnanya ditulis langsung.
+   Gambar sertifikat dan halaman PDF resume sengaja tetap putih.
+   ========================================================================== */
+
+/* ---------- tombol mode ---------- */
+.nav-mode { display: flex; align-items: center; padding: 0 6px; }
+.tombol-mode {
+  display: inline-grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 12px; cursor: pointer;
+  font-size: 1.05rem; color: var(--ungu);
+  background: rgba(106, 72, 230, 0.08);
+  border: 1px solid rgba(106, 72, 230, 0.25);
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+.tombol-mode:hover { transform: rotate(-14deg); background: rgba(106, 72, 230, 0.16); }
+html[data-mode="gelap"] .tombol-mode { color: #fcd34d; background: rgba(252, 211, 77, 0.1); border-color: rgba(252, 211, 77, 0.3); }
+@media (max-width: 767px) { .nav-mode { padding: 10px 0; justify-content: center; } }
+
+/* transisi warna singkat hanya saat tombol ditekan */
+html.ganti-mode body, html.ganti-mode body * {
+  transition: background-color 0.35s, border-color 0.35s, color 0.35s !important;
+}
+
+/* ---------- variabel ---------- */
+html[data-mode="gelap"] {
+  color-scheme: dark;
+  --ungu: #8b6cff;
+  --ungu-2: #b39dff;
+  --ungu-muda: #6d55c9;
+  --lav-1: #130f27;
+  --lav-2: #1a1436;
+  --lav-3: #2d2459;
+  --tinta: #efeaff;
+  --redup: #a9a1c9;
+  --garis: rgba(167, 139, 250, 0.18);
+  --bayang: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 50px -28px rgba(0, 0, 0, 0.8);
+  --kaca: rgba(24, 19, 48, 0.82);
+  --imp-text-color: #a48cff;
+}
+html[data-mode="gelap"] body { background: #0c0a1a; color: var(--tinta); }
+
+/* ---------- latar ---------- */
+html[data-mode="gelap"] .bg-latar { background: linear-gradient(180deg, #0c0a1a 0%, #110d24 50%, #17113a 100%); }
+html[data-mode="gelap"] .bg-bercak-1 { background: radial-gradient(closest-side, rgba(109, 85, 201, 0.35), rgba(109, 85, 201, 0)); }
+html[data-mode="gelap"] .bg-bercak-2 { background: radial-gradient(closest-side, rgba(90, 64, 190, 0.3), rgba(90, 64, 190, 0)); }
+html[data-mode="gelap"] .bg-bercak-3 { background: radial-gradient(closest-side, rgba(139, 108, 255, 0.12), rgba(139, 108, 255, 0)); }
+html[data-mode="gelap"] .bg-kisi { background-image: radial-gradient(rgba(167, 139, 250, 0.14) 1px, transparent 1px); }
+html[data-mode="gelap"] #preloader { background-color: #0c0a1a; }
+
+/* ---------- navbar & footer ---------- */
+html[data-mode="gelap"] .sticky {
+  background-color: rgba(14, 11, 30, 0.9) !important;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+@media (max-width: 767px) {
+  html[data-mode="gelap"] .navbar, html[data-mode="gelap"] .sticky { background-color: rgba(14, 11, 30, 0.97) !important; }
+}
+html[data-mode="gelap"] .navbar-nav .nav-link { color: var(--redup) !important; }
+html[data-mode="gelap"] .navbar-nav .nav-link:hover { color: var(--tinta) !important; }
+html[data-mode="gelap"] .brand-teks { color: var(--tinta); }
+html[data-mode="gelap"] .fork-btn-inner { background: rgba(139, 108, 255, 0.14) !important; color: #c9b8ff !important; border-color: rgba(167, 139, 250, 0.35) !important; }
+html[data-mode="gelap"] .footer { background-color: rgba(14, 11, 30, 0.85); }
+html[data-mode="gelap"] .footer h3 { color: var(--redup); }
+
+/* ---------- permukaan putih → gelap ---------- */
+html[data-mode="gelap"] :is(.chip, .tombol-garis, .sertif-filter-btn, .sys-status) { background: rgba(24, 19, 48, 0.9); }
+html[data-mode="gelap"] .chip { color: #c9b8ff; }
+html[data-mode="gelap"] .chip:hover, html[data-mode="gelap"] .sertif-filter-btn.aktif { background: var(--ungu); color: #fff; }
+html[data-mode="gelap"] .tombol-garis:hover { background: var(--ungu); }
+html[data-mode="gelap"] .pil-status { background: rgba(139, 108, 255, 0.12); }
+html[data-mode="gelap"] .timeline li::before { background: #130f27; }
+html[data-mode="gelap"] .kontak { background: linear-gradient(160deg, rgba(26, 20, 54, 0.92), rgba(20, 15, 42, 0.92)); }
+html[data-mode="gelap"] :is(.kontak-sosial a, .home-social-icons) { background: #1a1436 !important; }
+html[data-mode="gelap"] .kontak-sosial a:hover, html[data-mode="gelap"] .home-social-icons:hover { background: var(--ungu) !important; color: #fff !important; }
+html[data-mode="gelap"] .sys-kepala { background: rgba(139, 108, 255, 0.12); }
+html[data-mode="gelap"] .sys-pil { background: rgba(139, 108, 255, 0.18); color: #c9b8ff !important; }
+html[data-mode="gelap"] .sys-status dd[data-baik="1"] { color: #4ade80; }
+
+/* kartu proyek, about, tech stack */
+html[data-mode="gelap"] .project-card-view,
+html[data-mode="gelap"] .quote-card-view {
+  border-color: rgba(255, 255, 255, 0.07) !important;
+  background: linear-gradient(160deg, #1a1436, #130f27) !important;
+}
+html[data-mode="gelap"] .project-card-view .card-text { color: var(--redup) !important; }
+html[data-mode="gelap"] .card-img-top { background: #1a1436; }
+html[data-mode="gelap"] .tech-icons { background: #1a1436; }
+html[data-mode="gelap"] .myAvatar img { border-color: #1a1436; }
+
+/* dadu 3D */
+html[data-mode="gelap"] .kubus-sisi {
+  background: linear-gradient(145deg, rgba(36, 28, 74, 0.97), rgba(22, 17, 46, 0.95));
+  border-color: rgba(167, 139, 250, 0.3);
+}
+html[data-mode="gelap"] .kubus-atas { background: linear-gradient(145deg, #6a48e6, #8f6fff); }
+
+/* kartu ID lanyard */
+html[data-mode="gelap"] .lanyard-kartu {
+  background: linear-gradient(160deg, #1d1740, #130f27);
+  border-color: rgba(167, 139, 250, 0.25);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 40px 70px -30px rgba(0, 0, 0, 0.9);
+}
+html[data-mode="gelap"] .lk-kepala { background: linear-gradient(120deg, #6a48e6, #8f6fff); color: #e9e1ff; }
+html[data-mode="gelap"] .lk-kode { background: rgba(139, 108, 255, 0.14); color: #c9b8ff; }
+html[data-mode="gelap"] .lk-barcode { opacity: 0.4; }
+
+/* sertifikat: kartu gelap, gambar tetap putih */
+html[data-mode="gelap"] .sertif-lightbox { background: rgba(5, 3, 14, 0.85); }
+
+/* menu HP yang sedang terbuka diberi latar solid agar isi halaman di
+   belakangnya tidak tembus terlihat (berlaku untuk kedua mode) */
+@media (max-width: 767px) {
+  .navbar:has(.navbar-collapse.show), .navbar:has(.navbar-collapse.collapsing) {
+    background-color: #ffffff !important;
+    box-shadow: 0 18px 40px -20px rgba(76, 46, 170, 0.5) !important;
+  }
+  html[data-mode="gelap"] .navbar:has(.navbar-collapse.show),
+  html[data-mode="gelap"] .navbar:has(.navbar-collapse.collapsing) {
+    background-color: #0e0b1e !important;
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9) !important;
+  }
+}
