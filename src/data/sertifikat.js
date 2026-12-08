@@ -27,6 +27,12 @@ const ITBOX = "ITBOX";
 
 export const SERTIFIKAT = [
   {
+    judul: "Belajar MongoDB",
+    penerbit: CP, tanggal: "Dec 2026", kategori: "Back-End",
+    gambar: g("cp-mongodb"), thumb: k("cp-mongodb"), tautan: "https://codepolitan.com/c/BEQX6YQ",
+    keahlian: ["MongoDB", "NoSQL", "Database"],
+  },
+  {
     judul: "Revolusi Deployment: Bangun Website dengan AI Assist dan Deploy Instan + Secure di EdgeOne",
     penerbit: CP, tanggal: "Dec 2026", kategori: "DevOps",
     gambar: g("cp-deployment-edgeone"), thumb: k("cp-deployment-edgeone"), tautan: "https://codepolitan.com/c/T8JRBFQ",
