@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useLang } from "../i18n";
-import { BsEnvelope, BsGoogle, BsClipboard, BsCheck2, BsX, BsLinkedin, BsInstagram } from "react-icons/bs";
+import { BsEnvelope, BsGoogle, BsClipboard, BsCheck2, BsX, BsLinkedin, BsInstagram, BsSend } from "react-icons/bs";
 
 /**
  * Panel kontak yang dibuka tombol Initialize_Contact().
@@ -21,10 +21,36 @@ function KontakModal() {
   const { t } = useLang();
   const [buka, setBuka] = useState(false);
   const [disalin, setDisalin] = useState(false);
+  // status form: "siap" | "kirim" | "terkirim" | "gagal"
+  const [status, setStatus] = useState("siap");
+
+  /**
+   * Form dikirim ke Netlify Forms (gratis di Netlify). Netlify mengenali form
+   * lewat salinan tersembunyi bernama "kontak" di index.html; pesan masuk ke
+   * dasbor Netlify (Forms) dan bisa diteruskan ke email.
+   */
+  const kirim = async (e) => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    if (data.get("bot-field")) return; // jebakan bot
+    setStatus("kirim");
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(data).toString(),
+      });
+      if (!res.ok) throw new Error(res.status);
+      setStatus("terkirim");
+      e.target.reset();
+    } catch (err) {
+      setStatus("gagal");
+    }
+  };
   const tutupRef = useRef(null);
 
   useEffect(() => {
-    const onBuka = () => { setDisalin(false); setBuka(true); };
+    const onBuka = () => { setDisalin(false); setStatus("siap"); setBuka(true); };
     window.addEventListener("buka-kontak", onBuka);
     return () => window.removeEventListener("buka-kontak", onBuka);
   }, []);
@@ -73,6 +99,35 @@ function KontakModal() {
         </button>
         <p className="kontak-status" aria-live="polite">{disalin ? "✓ email copied to clipboard" : " "}</p>
 
+        <form name="kontak" method="POST" className="kontak-form" onSubmit={kirim}>
+          <input type="hidden" name="form-name" value="kontak" />
+          <p className="kontak-jebakan" aria-hidden="true">
+            <label>Do not fill: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
+          </p>
+          <div className="kontak-form-baris">
+            <label>
+              <span>{t("form.nama")}</span>
+              <input name="name" required maxLength={80} autoComplete="name" />
+            </label>
+            <label>
+              <span>{t("form.email")}</span>
+              <input name="email" type="email" required maxLength={120} autoComplete="email" />
+            </label>
+          </div>
+          <label>
+            <span>{t("form.pesan")}</span>
+            <textarea name="message" required rows={4} maxLength={2000} />
+          </label>
+          <button type="submit" className="tombol-utama" disabled={status === "kirim"}>
+            <BsSend /> {status === "kirim" ? t("form.mengirim") : t("form.kirim")}
+          </button>
+          <p className="kontak-status" aria-live="polite">
+            {status === "terkirim" && t("form.terkirim")}
+            {status === "gagal" && t("form.gagal")}
+          </p>
+        </form>
+
+        <p className="kaca-label kontak-atau">{t("form.atau")}</p>
         <div className="kontak-pilihan">
           <a href={GMAIL} target="_blank" rel="noreferrer" className="kontak-opsi utama">
             <BsGoogle /> <span>{t("kontak.gmail")}</span>

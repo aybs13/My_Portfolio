@@ -24,6 +24,7 @@ const KAMUS = {
     "lv.fluent": "Fluent", "lv.native": "Native", "lv.basic": "Basic",
     "dadu.klik": "< click the dice />", "dadu.hasil": "rolled",
     "galeri.kode": "source_code →", "galeri.studi": "case_study →",
+    "game.main": "play_on_roblox →", "game.youtube": "watch_on_youtube →", "game.sedang": "NOW BUILDING",
     "sertif.total": "verified credentials",
     "kontak.judul": "Let's build something <span class=\"ungu-gradasi\">secure &amp; fast</span>.",
     "kontak.teks": "Open for freelance projects, collaboration, or just a chat about web, security and Web3.",
@@ -48,6 +49,9 @@ const KAMUS = {
 
     "kontak.salin": "✓ email copied to clipboard", "kontak.gmail": "Write in Gmail", "kontak.mail": "Mail app",
     "kontak.tutup": "Close",
+    "form.nama": "Name", "form.email": "Email", "form.pesan": "Message", "form.kirim": "Send_Message()", "form.mengirim": "Sending…",
+    "form.terkirim": "✓ message sent — I will reply to your email soon", "form.gagal": "✗ could not send — please use one of the options below",
+    "form.atau": "// or reach me directly",
 
     "studi.kembali": "← back_to_projects", "studi.masalah": "The problem", "studi.solusi": "What I built",
     "studi.teknis": "Technical highlights", "studi.tantangan": "Challenges & lessons", "studi.peran": "My role",
@@ -66,6 +70,7 @@ const KAMUS = {
     "lv.fluent": "Fasih", "lv.native": "Bahasa ibu", "lv.basic": "Dasar",
     "dadu.klik": "< klik dadunya />", "dadu.hasil": "keluar",
     "galeri.kode": "kode_sumber →", "galeri.studi": "studi_kasus →",
+    "game.main": "main_di_roblox →", "game.youtube": "tonton_di_youtube →", "game.sedang": "SEDANG DIBANGUN",
     "sertif.total": "kredensial terverifikasi",
     "kontak.judul": "Mari membangun sesuatu yang <span class=\"ungu-gradasi\">aman &amp; cepat</span>.",
     "kontak.teks": "Terbuka untuk proyek freelance, kolaborasi, atau sekadar ngobrol soal web, keamanan, dan Web3.",
@@ -90,6 +95,9 @@ const KAMUS = {
 
     "kontak.salin": "✓ email tersalin", "kontak.gmail": "Tulis di Gmail", "kontak.mail": "Aplikasi email",
     "kontak.tutup": "Tutup",
+    "form.nama": "Nama", "form.email": "Email", "form.pesan": "Pesan", "form.kirim": "Kirim_Pesan()", "form.mengirim": "Mengirim…",
+    "form.terkirim": "✓ pesan terkirim — saya akan membalas ke email kamu", "form.gagal": "✗ gagal terkirim — silakan pakai salah satu pilihan di bawah",
+    "form.atau": "// atau hubungi langsung",
 
     "studi.kembali": "← kembali_ke_proyek", "studi.masalah": "Masalahnya", "studi.solusi": "Yang saya bangun",
     "studi.teknis": "Sorotan teknis", "studi.tantangan": "Tantangan & pelajaran", "studi.peran": "Peran saya",

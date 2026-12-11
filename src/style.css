@@ -1456,3 +1456,31 @@ html[data-mode="gelap"] .tombol-mode { background: #2a2210 !important; }
 
 .lanyard-petunjuk { color: var(--ungu) !important; opacity: 1 !important; }
 html[data-mode="gelap"] .lanyard-petunjuk { color: #b39dff !important; }
+
+/* Game Dev (555 Island) */
+.game-intro p:not(.kaca-label) { color: var(--redup); line-height: 1.7; margin: 0 0 12px; }
+.game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 991px) { .game-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 575px) { .game-grid { grid-template-columns: 1fr; } }
+.game-kartu { text-align: left; }
+.kartu-sedang { border-style: dashed !important; border-color: rgba(106, 72, 230, 0.55) !important; display: flex; flex-direction: column; gap: 8px; }
+.kartu-sedang .pil-status { align-self: flex-start; }
+.kartu-sedang .modul-tautan { margin-top: auto; }
+
+/* Form kontak (Netlify Forms) */
+.kontak-form { display: flex; flex-direction: column; gap: 12px; margin: 6px 0 4px; text-align: left; }
+.kontak-form-baris { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kontak-form label { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.kontak-form label span { font-family: var(--mono); font-size: 0.74rem; color: var(--redup); }
+.kontak-form input, .kontak-form textarea {
+  font: inherit; font-size: 0.92rem; color: var(--tinta); background: transparent;
+  border: 1px solid var(--garis); border-radius: 10px; padding: 9px 12px; resize: vertical;
+  width: 100%; min-width: 0; box-sizing: border-box;
+}
+.kontak-form input:focus, .kontak-form textarea:focus { outline: 2px solid var(--ungu-2); outline-offset: 1px; border-color: transparent; }
+.kontak-form button { align-self: flex-start; border: 0; }
+.kontak-form button:disabled { opacity: 0.6; cursor: wait; }
+.kontak-jebakan { position: absolute; left: -9999px; }
+.kontak-atau { margin: 10px 0 8px; }
+@media (max-width: 575px) { .kontak-form-baris { grid-template-columns: 1fr; } }
+.kontak-panel { max-height: calc(100vh - 32px); overflow-y: auto; }

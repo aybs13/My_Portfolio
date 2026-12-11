@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { BsBriefcase, BsTerminal, BsLayers, BsGrid3X3Gap, BsEnvelope, BsGithub, BsDownload, BsAward, BsPatchCheck } from "react-icons/bs";
+import { BsBriefcase, BsTerminal, BsLayers, BsGrid3X3Gap, BsEnvelope, BsGithub, BsDownload, BsAward, BsPatchCheck, BsController, BsYoutube } from "react-icons/bs";
 import { TbCode, TbServer2, TbCurrencyEthereum, TbShieldLock } from "react-icons/tb";
 import Type from "./Type";
 import Lanyard from "../Lanyard";
@@ -9,6 +9,7 @@ import Cube3D from "../Cube3D";
 import { SOSIAL } from "../Socials";
 import { PROYEK } from "../../data/proyek";
 import { SERTIFIKAT } from "../../data/sertifikat";
+import { GAME, SISTEM_GAME, SEDANG_DIBANGUN } from "../../data/gamedev";
 import { bukaKontak } from "../KontakModal";
 import cv from "../../Assets/AyubCV.pdf";
 import { useLang, Html } from "../../i18n";
@@ -22,6 +23,14 @@ const SERTIF_UNGGULAN = SERTIFIKAT.filter(
 ).slice(0, 4);
 
 const PENGALAMAN = [
+  {
+    judul: "Game Developer — 555 Island (Roblox)",
+    tempat: { en: "@Own game, live with players", id: "@Game sendiri, dimainkan pemain sungguhan" },
+    isi: {
+      en: "Build and run a social hangout game in Luau: a synced multi-client music system with DJ mode and vote-skip, Saweria/Sociabuzz donation integration, VIP gamepasses hardened with DataStore retries and purchase deduplication, and a role system spanning 12+ scripts.",
+      id: "Membangun dan mengelola game hangout sosial dengan Luau: sistem musik yang sinkron di semua pemain dengan mode DJ dan vote-skip, integrasi donasi Saweria/Sociabuzz, gamepass VIP yang diperkuat dengan retry DataStore dan anti pembelian ganda, serta sistem role yang mencakup 12+ script.",
+    },
+  },
   {
     judul: "AI Website Generator for MSMEs",
     tempat: { en: "@Final Project (Thesis)", id: "@Tugas Akhir" },
@@ -40,7 +49,7 @@ const PENGALAMAN = [
   },
   {
     judul: "Full Stack Developer — Virtual Tour Web App",
-    tempat: { en: "@Freelance Project", id: "@Proyek Freelance" },
+    tempat: { en: "@North Toraja Tourism Office (client)", id: "@Dinas Pariwisata Toraja Utara (klien)" },
     isi: {
       en: "Built and deployed an immersive virtual tour with React and Next.js: interactive maps, hotspots and info panels, lazy-loaded media for fast loading, and custom API integrations for dynamic content.",
       id: "Membangun dan men-deploy tur virtual imersif dengan React dan Next.js: peta interaktif, hotspot dan panel informasi, media yang dimuat secara lazy agar cepat, serta integrasi API untuk konten dinamis.",
@@ -236,6 +245,48 @@ function Home() {
           <Link to="/project" className="tombol-garis">
             <BsGrid3X3Gap /> View_All_Modules({PROYEK.length})
           </Link>
+        </div>
+      </Container>
+
+      {/* ---------- GAME DEV ---------- */}
+      <Container className="seksi" id="gamedev">
+        <JudulSeksi Ikon={BsController}>
+          /Game_Dev <span className="redup">({GAME.nama})</span>
+        </JudulSeksi>
+        <div className="kartu-kaca game-intro muncul-3d">
+          <p className="kaca-label">// {GAME.platform}</p>
+          <p>{pilih(GAME.ringkas)}</p>
+          <div className="modul-tautan-baris">
+            {GAME.gameLink && (
+              <a className="modul-tautan" href={GAME.gameLink} target="_blank" rel="noreferrer">
+                <BsController /> {t("game.main")}
+              </a>
+            )}
+            <a className="modul-tautan" href={GAME.youtube} target="_blank" rel="noreferrer">
+              <BsYoutube /> {t("game.youtube")}
+            </a>
+          </div>
+        </div>
+        <div className="game-grid">
+          {SISTEM_GAME.map((x, i) => (
+            <div className="kartu-arsenal game-kartu muncul-3d" key={x.judul} style={{ "--tunda": `${(i % 3) * 90}ms` }}>
+              <h3>{x.judul}</h3>
+              <p>{pilih(x.isi)}</p>
+            </div>
+          ))}
+          <div className="kartu-arsenal game-kartu kartu-sedang muncul-3d">
+            <span className="pil-status"><i /> {t("game.sedang")}</span>
+            <h3>{SEDANG_DIBANGUN.judul}</h3>
+            <p>{pilih(SEDANG_DIBANGUN.isi)}</p>
+            <div className="chip-baris">
+              {SEDANG_DIBANGUN.tags.map((tag) => <span className="chip chip-kecil" key={tag}>{tag}</span>)}
+            </div>
+            {SEDANG_DIBANGUN.repo && (
+              <a className="modul-tautan" href={SEDANG_DIBANGUN.repo} target="_blank" rel="noreferrer">
+                <BsGithub /> {t("galeri.kode")}
+              </a>
+            )}
+          </div>
         </div>
       </Container>
 

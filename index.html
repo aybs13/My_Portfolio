@@ -29,6 +29,11 @@
 <body>
   <noscript>You need to enable JavaScript to run this app.</noscript>
   <div id="root"></div>
+  <!-- Salinan form kontak untuk Netlify Forms (dibaca saat deploy, tidak tampil). -->
+  <form name="kontak" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name" /><input type="email" name="email" />
+    <textarea name="message"></textarea><input name="bot-field" />
+  </form>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

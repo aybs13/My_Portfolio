@@ -10,6 +10,14 @@ import nftHome from "../Assets/Studi/nft-home.webp";
 import vtHome from "../Assets/Studi/vt-home.webp";
 import vtPanorama from "../Assets/Studi/vt-panorama.webp";
 import vtManene from "../Assets/Studi/vt-manene.webp";
+import ekDash from "../Assets/Studi/ek-dash.webp";
+import ekLogin from "../Assets/Studi/ek-login.webp";
+import sppDash from "../Assets/Studi/spp-dash.webp";
+import sppLogin from "../Assets/Studi/spp-login.webp";
+import solDashboard from "../Assets/Studi/sol-dashboard.webp";
+import solWallet from "../Assets/Studi/sol-wallet.webp";
+import solPopular from "../Assets/Studi/sol-popular.webp";
+import solDetail from "../Assets/Studi/sol-detail.webp";
 
 export const STUDI = {
   "ai-website-generator": {
@@ -153,6 +161,153 @@ export const STUDI = {
       { src: vtHome, ket: { en: "Landing page", id: "Halaman muka" } },
       { src: vtPanorama, ket: { en: "Sample panorama asset", id: "Contoh aset panorama" } },
       { src: vtManene, ket: { en: "Tradition content: Ma'nene'", id: "Konten tradisi: Ma'nene'" } },
+    ],
+  },
+
+  "e-kantin-midtrans": {
+    ringkas: {
+      en: "A cashless wallet for a campus cafeteria: students top up their balance online and pay for meals from it, while admins manage the menu and users.",
+      id: "Dompet non-tunai untuk kantin kampus: mahasiswa mengisi saldo secara online dan membayar makanan dari saldo itu, sementara admin mengelola menu dan pengguna.",
+    },
+    peran: { en: "Full-stack developer — backend, payment integration, and UI", id: "Full-stack developer — backend, integrasi pembayaran, dan tampilan" },
+    stack: ["PHP 8", "CodeIgniter 4", "Midtrans Snap", "MySQL", "CSS"],
+    masalah: {
+      en: "Paying with cash at a busy cafeteria is slow and hard to track. Students needed a quick way to top up and pay, and the cafeteria needed a clear record of every purchase.",
+      id: "Membayar tunai di kantin yang ramai itu lambat dan sulit dicatat. Mahasiswa butuh cara cepat untuk mengisi saldo dan membayar, dan kantin butuh catatan yang jelas untuk setiap pembelian.",
+    },
+    solusi: {
+      en: "Two roles behind a login: students see their balance, browse the menu with photos, buy items with a quantity, get a receipt, and view their history; admins manage products (with image upload) and user accounts. Top-ups go through the Midtrans Snap payment page.",
+      id: "Dua peran di balik login: mahasiswa melihat saldo, menjelajahi menu bergambar, membeli dengan jumlah tertentu, mendapat struk, dan melihat riwayat; admin mengelola produk (dengan unggah gambar) dan akun pengguna. Isi saldo dilakukan lewat halaman pembayaran Midtrans Snap.",
+    },
+    teknis: {
+      en: [
+        "Each top-up is saved as a pending record with a unique order id, then a Midtrans Snap token opens the payment popup.",
+        "The balance is only credited after the server asks Midtrans for the transaction status and receives \"settlement\" — never just because the browser says it succeeded.",
+        "Credit only happens while the record is still pending, so the same payment can't add balance twice.",
+        "Purchases check the balance against price × quantity before deducting it and writing the transaction, followed by a printable receipt.",
+        "Pages are protected by a CodeIgniter auth filter, with separate dashboards per role.",
+      ],
+      id: [
+        "Setiap top-up disimpan sebagai catatan berstatus pending dengan order id unik, lalu token Midtrans Snap membuka jendela pembayaran.",
+        "Saldo baru ditambahkan setelah server menanyakan status transaksi ke Midtrans dan mendapat \"settlement\" — bukan sekadar karena browser bilang berhasil.",
+        "Penambahan saldo hanya terjadi selama catatan masih pending, sehingga satu pembayaran tidak bisa menambah saldo dua kali.",
+        "Pembelian mengecek saldo terhadap harga × jumlah sebelum memotong saldo dan mencatat transaksi, lalu menampilkan struk.",
+        "Halaman dilindungi filter autentikasi CodeIgniter, dengan dasbor terpisah untuk tiap peran.",
+      ],
+    },
+    tantangan: {
+      en: [
+        "Payment results arrive asynchronously → keep a pending state and confirm with Midtrans before changing any balance.",
+        "Money must never be counted twice → idempotent crediting based on the transaction's status.",
+        "Next step: receive Midtrans HTTP notifications (webhooks) so balances update even if the user closes the page.",
+      ],
+      id: [
+        "Hasil pembayaran datang tidak serentak → simpan status pending dan konfirmasi ke Midtrans sebelum mengubah saldo.",
+        "Uang tidak boleh terhitung dua kali → penambahan saldo yang idempoten berdasarkan status transaksi.",
+        "Langkah berikutnya: menerima notifikasi HTTP Midtrans (webhook) agar saldo tetap diperbarui walau pengguna menutup halaman.",
+      ],
+    },
+    galeri: [
+      { src: ekDash, ket: { en: "Student dashboard: balance, top-up, and menu (sample data)", id: "Dasbor mahasiswa: saldo, top-up, dan menu (data contoh)" } },
+      { src: ekLogin, ket: { en: "Login page", id: "Halaman login" } },
+    ],
+  },
+
+  "spp-smakat": {
+    ringkas: {
+      en: "An online tuition (SPP) payment system for a high school: monthly bills are created automatically, students pay through Midtrans, and admins export reports to Excel.",
+      id: "Sistem pembayaran SPP online untuk SMA: tagihan bulanan dibuat otomatis, siswa membayar lewat Midtrans, dan admin mengekspor laporan ke Excel.",
+    },
+    peran: { en: "Full-stack developer — backend, payment integration, and admin panel", id: "Full-stack developer — backend, integrasi pembayaran, dan panel admin" },
+    stack: ["PHP 8", "CodeIgniter 4", "Midtrans Snap", "PhpSpreadsheet", "MySQL", "AdminLTE"],
+    masalah: {
+      en: "Tuition was recorded by hand, so students had to come to the office to pay and staff had to compile monthly reports manually.",
+      id: "Pembayaran SPP dicatat manual, sehingga siswa harus datang ke kantor untuk membayar dan staf harus menyusun laporan bulanan secara manual.",
+    },
+    solusi: {
+      en: "Students log in, see which months are unpaid, pay online, and check their payment history. Admins manage users, majors, and classes, view a payment report, and export it to Excel.",
+      id: "Siswa masuk, melihat bulan yang belum dibayar, membayar secara online, dan mengecek riwayat pembayarannya. Admin mengelola pengguna, jurusan, dan kelas, melihat laporan pembayaran, dan mengekspornya ke Excel.",
+    },
+    teknis: {
+      en: [
+        "Monthly bills are generated automatically: for every month of the current year up to now that has no record yet, an \"unpaid\" bill is created.",
+        "Each bill opens a Midtrans Snap payment named after its month (e.g. \"SPP payment for March\").",
+        "Midtrans keys and sandbox/production mode come from environment variables, not from the code.",
+        "Admin report filtered to paid bills, exported to .xlsx with PhpSpreadsheet.",
+        "Role-based access (admin / student) through a CodeIgniter auth filter; admin UI built on AdminLTE.",
+      ],
+      id: [
+        "Tagihan bulanan dibuat otomatis: untuk setiap bulan di tahun berjalan sampai bulan ini yang belum punya catatan, dibuatkan tagihan \"belum bayar\".",
+        "Setiap tagihan membuka pembayaran Midtrans Snap yang diberi nama sesuai bulannya (mis. \"Pembayaran SPP Bulan Maret\").",
+        "Kunci Midtrans serta mode sandbox/produksi diambil dari environment variable, bukan ditulis di kode.",
+        "Laporan admin yang difilter ke tagihan lunas, diekspor ke .xlsx dengan PhpSpreadsheet.",
+        "Hak akses berbasis peran (admin / siswa) lewat filter autentikasi CodeIgniter; tampilan admin memakai AdminLTE.",
+      ],
+    },
+    tantangan: {
+      en: [
+        "Bills shouldn't need manual setup each month → generate them on demand from the calendar and existing records.",
+        "Reports must match what the school already uses → export straight to Excel.",
+        "Next step: confirm each payment through Midtrans HTTP notifications (webhooks) so the paid status is always verified on the server.",
+      ],
+      id: [
+        "Tagihan tidak boleh perlu disiapkan manual tiap bulan → dibuat otomatis dari kalender dan catatan yang sudah ada.",
+        "Laporan harus sesuai yang biasa dipakai sekolah → diekspor langsung ke Excel.",
+        "Langkah berikutnya: mengonfirmasi setiap pembayaran lewat notifikasi HTTP Midtrans (webhook) agar status lunas selalu terverifikasi di server.",
+      ],
+    },
+    galeri: [
+      { src: sppDash, ket: { en: "Admin dashboard (sample data)", id: "Dasbor admin (data contoh)" } },
+      { src: sppLogin, ket: { en: "Login page with role selection", id: "Halaman login dengan pilihan peran" } },
+    ],
+  },
+
+  "solana-nft-marketplace": {
+    ringkas: {
+      en: "An NFT marketplace on Solana: connect a Phantom wallet, mint NFTs, list them for sale, buy, transfer, or burn them — on devnet or mainnet.",
+      id: "NFT marketplace di Solana: hubungkan dompet Phantom, cetak NFT, jual, beli, transfer, atau burn NFT — di devnet maupun mainnet.",
+    },
+    peran: { en: "Freelance — blockchain integration and app state", id: "Freelance — integrasi blockchain dan state aplikasi" },
+    stack: ["Next.js", "React", "Solana web3.js", "Wallet Adapter (Phantom)", "Shyft SDK / API", "Context API"],
+    masalah: {
+      en: "Solana works very differently from Ethereum — accounts, wallets, and clusters — so the marketplace needed a reliable way to mint and trade NFTs without writing on-chain programs from scratch.",
+      id: "Solana bekerja sangat berbeda dari Ethereum — akun, dompet, dan cluster — sehingga marketplace butuh cara andal untuk mencetak dan memperdagangkan NFT tanpa menulis program on-chain dari nol.",
+    },
+    solusi: {
+      en: "A full marketplace UI: dashboard of owned NFTs, create (mint) with drag-and-drop image upload, list and unlist for sale, buy, transfer, burn, NFT detail pages, popular NFTs, and order history — with a switch between devnet and mainnet.",
+      id: "Tampilan marketplace lengkap: dasbor NFT milik pengguna, buat (mint) dengan unggah gambar drag-and-drop, jual dan batalkan penjualan, beli, transfer, burn, halaman detail NFT, NFT populer, dan riwayat order — dengan pilihan devnet atau mainnet.",
+    },
+    teknis: {
+      en: [
+        "Solana Wallet Adapter with Phantom for connecting wallets and signing transactions.",
+        "Minting, listing, buying, transferring, and burning through the Shyft SDK and REST API, with keys read from environment variables.",
+        "Network switch between devnet and mainnet-beta using web3.js cluster URLs.",
+        "Shared state (wallet, network, NFTs) through the React Context API, keeping all pages in sync in real time.",
+      ],
+      id: [
+        "Solana Wallet Adapter dengan Phantom untuk menghubungkan dompet dan menandatangani transaksi.",
+        "Mint, listing, beli, transfer, dan burn lewat Shyft SDK dan REST API, dengan kunci yang dibaca dari environment variable.",
+        "Pergantian jaringan antara devnet dan mainnet-beta memakai URL cluster web3.js.",
+        "State bersama (dompet, jaringan, NFT) lewat React Context API, sehingga semua halaman tetap sinkron secara real-time.",
+      ],
+    },
+    tantangan: {
+      en: [
+        "Testing with real money is risky → develop on devnet and switch to mainnet only when ready.",
+        "Many pages need the same wallet and NFT data → one Context instead of prop drilling.",
+        "Lesson: environment variables prefixed NEXT_PUBLIC_ are visible in the browser → paid API keys belong behind a server-side API route.",
+      ],
+      id: [
+        "Menguji dengan uang sungguhan berisiko → kembangkan di devnet, pindah ke mainnet hanya saat siap.",
+        "Banyak halaman butuh data dompet dan NFT yang sama → satu Context, bukan oper props berlapis.",
+        "Pelajaran: environment variable berawalan NEXT_PUBLIC_ terlihat di browser → kunci API berbayar sebaiknya ada di balik API route sisi server.",
+      ],
+    },
+    galeri: [
+      { src: solDashboard, ket: { en: "Dashboard of owned NFTs", id: "Dasbor NFT milik pengguna" } },
+      { src: solDetail, ket: { en: "NFT detail page", id: "Halaman detail NFT" } },
+      { src: solPopular, ket: { en: "Popular NFTs", id: "NFT populer" } },
+      { src: solWallet, ket: { en: "Wallet connection", id: "Menghubungkan dompet" } },
     ],
   },
 };
