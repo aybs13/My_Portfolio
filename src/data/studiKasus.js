@@ -8,10 +8,16 @@ import aiTema from "../Assets/Studi/ai-tema.webp";
 import aiWizard from "../Assets/Studi/ai-wizard.webp";
 import nftHome from "../Assets/Studi/nft-home.webp";
 import vtHome from "../Assets/Studi/vt-home.webp";
-import vtPanorama from "../Assets/Studi/vt-panorama.webp";
-import vtManene from "../Assets/Studi/vt-manene.webp";
+import vtTour from "../Assets/Studi/vt-tour.webp";
+import vtTestimoni from "../Assets/Studi/vt-testimoni.webp";
+import vtAdmin from "../Assets/Studi/vt-admin.webp";
 import ekDash from "../Assets/Studi/ek-dash.webp";
 import ekLogin from "../Assets/Studi/ek-login.webp";
+import ekTopup from "../Assets/Studi/ek-topup.webp";
+import ekAdmin from "../Assets/Studi/ek-admin.webp";
+import dwHome from "../Assets/Studi/dw-home.webp";
+import dwUnit from "../Assets/Studi/dw-unit.webp";
+import dwBooking from "../Assets/Studi/dw-booking.webp";
 import sppDash from "../Assets/Studi/spp-dash.webp";
 import sppLogin from "../Assets/Studi/spp-login.webp";
 import solDashboard from "../Assets/Studi/sol-dashboard.webp";
@@ -118,49 +124,54 @@ export const STUDI = {
 
   "virtual-tour-toraja": {
     ringkas: {
-      en: "A 360° virtual tour that introduces the cultural traditions of Baruppu', North Toraja — explorable in the browser, managed through an admin dashboard.",
-      id: "Tur virtual 360° yang memperkenalkan tradisi budaya Baruppu', Toraja Utara — bisa dijelajahi di browser dan dikelola lewat dasbor admin.",
+      en: "A 360° virtual tour that introduces the cultural traditions of Baruppu', North Toraja — explorable in the browser, managed through a secured admin dashboard.",
+      id: "Tur virtual 360° yang memperkenalkan tradisi budaya Baruppu', Toraja Utara — bisa dijelajahi di browser dan dikelola lewat dasbor admin yang aman.",
     },
     peran: { en: "Freelance — full-stack developer", id: "Freelance — full-stack developer" },
-    stack: ["Next.js", "TypeScript", "Panolens / Three.js", "MySQL (mysql2)", "JWT", "Recharts", "Tailwind CSS"],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Panolens / Three.js", "MySQL (mysql2)", "JWT + bcrypt", "Tailwind CSS"],
     masalah: {
-      en: "Cultural traditions such as Ma'nene' are hard to experience unless you travel to Toraja. The client wanted visitors to explore the place immersively online, and needed a way to update content without touching code.",
-      id: "Tradisi budaya seperti Ma'nene' sulit dirasakan kecuali datang langsung ke Toraja. Klien ingin pengunjung bisa menjelajahi tempatnya secara imersif secara online, dan butuh cara memperbarui konten tanpa menyentuh kode.",
+      en: "Cultural traditions such as Ma'nene' are hard to experience unless you travel to Toraja. The client wanted visitors to explore the place immersively online, and needed a safe way to update content without touching code.",
+      id: "Tradisi budaya seperti Ma'nene' sulit dirasakan kecuali datang langsung ke Toraja. Klien ingin pengunjung bisa menjelajahi tempatnya secara imersif secara online, dan butuh cara aman untuk memperbarui konten tanpa menyentuh kode.",
     },
     solusi: {
-      en: "Visitors move between linked 360° panoramas, open information hotspots about each tradition, and leave rated testimonials. Admins sign in to a dashboard with summary charts and manage panoramas, traditions (including where each hotspot sits in 3D), and testimonial moderation with replies.",
-      id: "Pengunjung berpindah antar-panorama 360° yang saling terhubung, membuka hotspot informasi tentang tiap tradisi, dan memberi testimoni beserta rating. Admin masuk ke dasbor dengan grafik ringkasan dan mengelola panorama, tradisi (termasuk posisi tiap hotspot dalam 3D), serta moderasi testimoni beserta balasannya.",
+      en: "Visitors move between linked 360° panoramas with arrows or a location picker, open information hotspots about each tradition, and leave rated testimonials. Admins sign in to a dashboard with summary charts and manage panoramas, traditions (including where each hotspot sits in 3D), and testimonial replies.",
+      id: "Pengunjung berpindah antar-panorama 360° lewat panah atau pemilih lokasi, membuka hotspot informasi tentang tiap tradisi, dan memberi testimoni beserta rating. Admin masuk ke dasbor dengan grafik ringkasan dan mengelola panorama, tradisi (termasuk posisi tiap hotspot dalam 3D), serta balasan testimoni.",
     },
     teknis: {
       en: [
-        "Panolens viewer with ImagePanorama scenes linked to each other; Infospot hotspots are generated from the database for the active panorama.",
-        "Hotspot positions are stored as x/y/z coordinates per tradition, so admins can place them without code changes.",
-        "Next.js API routes with parameterized mysql2 queries (protecting against SQL injection), paginated testimonials, and JWT-protected admin endpoints.",
-        "Admin dashboard with Recharts summary charts; heavy panorama images are lazy-loaded for faster first paint.",
+        "Panolens viewer with linked ImagePanorama scenes; Infospot hotspots are generated from the database for each panorama.",
+        "Hotspot popups are built with DOM nodes and textContent, so text stored in the database cannot inject HTML or scripts (XSS).",
+        "Admin session in an httpOnly, SameSite=Strict JWT cookie; every write endpoint (POST/PUT/DELETE) checks it on the server, while reading stays public.",
+        "Passwords hashed with bcrypt — old plaintext passwords are upgraded automatically on the next login — plus a 5-attempts-per-minute login limit.",
+        "Uploads accept only JPG/PNG/WebP with random file names; replaced or deleted images are removed from disk.",
+        "Database credentials and the JWT secret come from environment variables, with a schema.sql and a create-admin script for one-step setup.",
       ],
       id: [
-        "Viewer Panolens dengan scene ImagePanorama yang saling terhubung; hotspot Infospot dibuat dari database untuk panorama yang sedang aktif.",
-        "Posisi hotspot disimpan sebagai koordinat x/y/z per tradisi, sehingga admin bisa menempatkannya tanpa mengubah kode.",
-        "API route Next.js dengan query mysql2 berparameter (melindungi dari SQL injection), testimoni berhalaman, dan endpoint admin yang dilindungi JWT.",
-        "Dasbor admin dengan grafik ringkasan Recharts; gambar panorama yang berat dimuat secara lazy agar tampilan pertama lebih cepat.",
+        "Viewer Panolens dengan scene ImagePanorama yang saling terhubung; hotspot Infospot dibuat dari database untuk tiap panorama.",
+        "Popup hotspot dibangun dengan elemen DOM dan textContent, sehingga teks dari database tidak bisa menyisipkan HTML atau skrip (XSS).",
+        "Sesi admin disimpan di cookie JWT httpOnly dan SameSite=Strict; setiap endpoint tulis (POST/PUT/DELETE) mengeceknya di server, sementara membaca tetap publik.",
+        "Password di-hash dengan bcrypt — password lama yang masih teks biasa otomatis diperbarui saat login berikutnya — ditambah batas 5 percobaan login per menit.",
+        "Upload hanya menerima JPG/PNG/WebP dengan nama file acak; gambar yang diganti atau dihapus ikut dihapus dari disk.",
+        "Kredensial database dan secret JWT diambil dari environment variable, dengan schema.sql dan skrip create-admin agar setup cukup satu langkah.",
       ],
     },
     tantangan: {
       en: [
+        "The first version kept the token in localStorage and left write endpoints open → moved to an httpOnly cookie checked on every write.",
         "Panolens/Three.js only runs in the browser → the viewer is loaded client-side to avoid server-rendering errors.",
-        "Placing hotspots on a sphere is unintuitive → store 3D coordinates per item and edit them from the dashboard.",
-        "Large panorama files slow the first visit → lazy loading and optimized assets.",
+        "Upgrading to Next.js 16 / React 19 → ESLint 9 flat config, self-hosted fonts, and fixing chart types for Recharts 3.",
       ],
       id: [
+        "Versi pertama menyimpan token di localStorage dan endpoint tulis masih terbuka → dipindah ke cookie httpOnly yang dicek di setiap penulisan.",
         "Panolens/Three.js hanya berjalan di browser → viewer dimuat di sisi klien untuk menghindari error server-rendering.",
-        "Menempatkan hotspot pada bola 3D tidak intuitif → koordinat 3D disimpan per item dan diedit dari dasbor.",
-        "File panorama yang besar memperlambat kunjungan pertama → lazy loading dan aset yang dioptimalkan.",
+        "Upgrade ke Next.js 16 / React 19 → konfigurasi ESLint 9 (flat config), font self-hosted, dan perbaikan tipe grafik untuk Recharts 3.",
       ],
     },
     galeri: [
       { src: vtHome, ket: { en: "Landing page", id: "Halaman muka" } },
-      { src: vtPanorama, ket: { en: "Sample panorama asset", id: "Contoh aset panorama" } },
-      { src: vtManene, ket: { en: "Tradition content: Ma'nene'", id: "Konten tradisi: Ma'nene'" } },
+      { src: vtTour, ket: { en: "360° tour with location picker (sample panorama)", id: "Tur 360° dengan pemilih lokasi (panorama contoh)" } },
+      { src: vtTestimoni, ket: { en: "Testimonials with admin replies (sample data)", id: "Testimoni dengan balasan admin (data contoh)" } },
+      { src: vtAdmin, ket: { en: "Admin dashboard", id: "Dasbor admin" } },
     ],
   },
 
@@ -170,46 +181,98 @@ export const STUDI = {
       id: "Dompet non-tunai untuk kantin kampus: mahasiswa mengisi saldo secara online dan membayar makanan dari saldo itu, sementara admin mengelola menu dan pengguna.",
     },
     peran: { en: "Full-stack developer — backend, payment integration, and UI", id: "Full-stack developer — backend, integrasi pembayaran, dan tampilan" },
-    stack: ["PHP 8", "CodeIgniter 4", "Midtrans Snap", "MySQL", "CSS"],
+    stack: ["PHP 8.2", "CodeIgniter 4.7", "Midtrans Snap", "MySQL", "CSS"],
     masalah: {
-      en: "Paying with cash at a busy cafeteria is slow and hard to track. Students needed a quick way to top up and pay, and the cafeteria needed a clear record of every purchase.",
-      id: "Membayar tunai di kantin yang ramai itu lambat dan sulit dicatat. Mahasiswa butuh cara cepat untuk mengisi saldo dan membayar, dan kantin butuh catatan yang jelas untuk setiap pembelian.",
+      en: "Paying with cash at a busy cafeteria is slow and hard to track. Students needed a quick way to top up and pay, and the cafeteria needed a reliable record of every purchase — where money is never lost or counted twice.",
+      id: "Membayar tunai di kantin yang ramai itu lambat dan sulit dicatat. Mahasiswa butuh cara cepat untuk mengisi saldo dan membayar, dan kantin butuh catatan yang andal untuk setiap pembelian — tanpa uang hilang atau terhitung dua kali.",
     },
     solusi: {
-      en: "Two roles behind a login: students see their balance, browse the menu with photos, buy items with a quantity, get a receipt, and view their history; admins manage products (with image upload) and user accounts. Top-ups go through the Midtrans Snap payment page.",
-      id: "Dua peran di balik login: mahasiswa melihat saldo, menjelajahi menu bergambar, membeli dengan jumlah tertentu, mendapat struk, dan melihat riwayat; admin mengelola produk (dengan unggah gambar) dan akun pengguna. Isi saldo dilakukan lewat halaman pembayaran Midtrans Snap.",
+      en: "Two roles behind a login: students see their balance, buy from the menu with one click, get a receipt, and view their purchase and top-up history; admins see today's sales and manage products and user accounts. Top-ups go through the Midtrans Snap payment page.",
+      id: "Dua peran di balik login: mahasiswa melihat saldo, membeli dari menu dengan satu klik, mendapat struk, dan melihat riwayat belanja serta top-up; admin melihat penjualan hari ini dan mengelola produk serta akun pengguna. Isi saldo dilakukan lewat halaman pembayaran Midtrans Snap.",
     },
     teknis: {
       en: [
-        "Each top-up is saved as a pending record with a unique order id, then a Midtrans Snap token opens the payment popup.",
-        "The balance is only credited after the server asks Midtrans for the transaction status and receives \"settlement\" — never just because the browser says it succeeded.",
-        "Credit only happens while the record is still pending, so the same payment can't add balance twice.",
-        "Purchases check the balance against price × quantity before deducting it and writing the transaction, followed by a printable receipt.",
-        "Pages are protected by a CodeIgniter auth filter, with separate dashboards per role.",
+        "A purchase is one conditional UPDATE (\"deduct only if the balance is enough\") inside a transaction, so two quick clicks can never push the balance below zero.",
+        "Each top-up is saved as pending with a unique order id; it is credited exactly once, when the status moves from pending to success.",
+        "Midtrans HTTP notifications are verified with the sha512 signature before anything changes, so balances update even if the student closes the page.",
+        "Passwords hashed with bcrypt (old plaintext ones are upgraded on login), CSRF protection on every form, and role filters for student and admin pages.",
+        "Rebuilt on CodeIgniter 4.7 with database migrations and a demo seeder, and payment keys read from the environment.",
       ],
       id: [
-        "Setiap top-up disimpan sebagai catatan berstatus pending dengan order id unik, lalu token Midtrans Snap membuka jendela pembayaran.",
-        "Saldo baru ditambahkan setelah server menanyakan status transaksi ke Midtrans dan mendapat \"settlement\" — bukan sekadar karena browser bilang berhasil.",
-        "Penambahan saldo hanya terjadi selama catatan masih pending, sehingga satu pembayaran tidak bisa menambah saldo dua kali.",
-        "Pembelian mengecek saldo terhadap harga × jumlah sebelum memotong saldo dan mencatat transaksi, lalu menampilkan struk.",
-        "Halaman dilindungi filter autentikasi CodeIgniter, dengan dasbor terpisah untuk tiap peran.",
+        "Pembelian adalah satu UPDATE bersyarat (\"potong hanya jika saldo cukup\") di dalam transaksi, sehingga dua klik cepat tidak bisa membuat saldo minus.",
+        "Setiap top-up disimpan berstatus pending dengan order id unik dan hanya dikreditkan sekali, saat statusnya berubah dari pending ke sukses.",
+        "Notifikasi HTTP Midtrans diverifikasi dengan tanda tangan sha512 sebelum apa pun diubah, sehingga saldo tetap bertambah walau mahasiswa menutup halaman.",
+        "Password di-hash dengan bcrypt (password lama otomatis diperbarui saat login), proteksi CSRF di setiap form, dan filter peran untuk halaman mahasiswa dan admin.",
+        "Dibangun ulang di CodeIgniter 4.7 dengan migrasi database dan seeder demo, serta kunci pembayaran yang dibaca dari environment.",
       ],
     },
     tantangan: {
       en: [
-        "Payment results arrive asynchronously → keep a pending state and confirm with Midtrans before changing any balance.",
-        "Money must never be counted twice → idempotent crediting based on the transaction's status.",
-        "Next step: receive Midtrans HTTP notifications (webhooks) so balances update even if the user closes the page.",
+        "Payment results arrive asynchronously → keep a pending state and let the verified notification decide.",
+        "Money must never be counted twice → idempotent crediting that only applies to pending top-ups.",
+        "Upgrading from an old CodeIgniter 4 version → started from the 4.7 app starter and moved the features over one by one, testing each flow end to end.",
       ],
       id: [
-        "Hasil pembayaran datang tidak serentak → simpan status pending dan konfirmasi ke Midtrans sebelum mengubah saldo.",
-        "Uang tidak boleh terhitung dua kali → penambahan saldo yang idempoten berdasarkan status transaksi.",
-        "Langkah berikutnya: menerima notifikasi HTTP Midtrans (webhook) agar saldo tetap diperbarui walau pengguna menutup halaman.",
+        "Hasil pembayaran datang tidak serentak → simpan status pending dan biarkan notifikasi yang sudah diverifikasi yang memutuskan.",
+        "Uang tidak boleh terhitung dua kali → penambahan saldo idempoten yang hanya berlaku untuk top-up berstatus pending.",
+        "Upgrade dari CodeIgniter 4 versi lama → mulai dari app starter 4.7 lalu memindahkan fitur satu per satu, dengan menguji tiap alur dari awal sampai akhir.",
       ],
     },
     galeri: [
-      { src: ekDash, ket: { en: "Student dashboard: balance, top-up, and menu (sample data)", id: "Dasbor mahasiswa: saldo, top-up, dan menu (data contoh)" } },
+      { src: ekDash, ket: { en: "Student page: balance, menu, and purchase history (sample data)", id: "Halaman mahasiswa: saldo, menu, dan riwayat belanja (data contoh)" } },
+      { src: ekTopup, ket: { en: "Top-up form before Midtrans Snap", id: "Form isi saldo sebelum Midtrans Snap" } },
+      { src: ekAdmin, ket: { en: "Admin overview", id: "Ringkasan admin" } },
       { src: ekLogin, ket: { en: "Login page", id: "Halaman login" } },
+    ],
+  },
+
+  "desa-wisata-negandeng": {
+    ringkas: {
+      en: "An online booking site for Ne' Gandeng tourism village in Toraja, where guests stay in traditional Tongkonan houses and Alang granaries.",
+      id: "Situs pemesanan online untuk Desa Wisata Ne' Gandeng di Toraja, tempat tamu menginap di Tongkonan dan Alang (lumbung) tradisional.",
+    },
+    peran: { en: "Full-stack developer — backend, payment integration, and UI", id: "Full-stack developer — backend, integrasi pembayaran, dan tampilan" },
+    stack: ["PHP 8.2", "CodeIgniter 4.7", "Midtrans Snap", "MySQL", "CSS"],
+    masalah: {
+      en: "Bookings were handled by chat, so it was easy to double-book a house, prices and discounts were calculated by hand, and payments had to be checked manually.",
+      id: "Pemesanan dilakukan lewat chat, sehingga satu rumah mudah terpesan dua kali, harga dan diskon dihitung manual, dan pembayaran harus dicek satu per satu.",
+    },
+    solusi: {
+      en: "Guests register, choose a unit and dates, see the total (with an optional coupon) before confirming, and pay through Midtrans Snap. They can cancel unpaid bookings or request a refund. Admins see revenue and upcoming guests, and manage units, coupons, bookings, and refunds.",
+      id: "Tamu mendaftar, memilih unit dan tanggal, melihat total harga (dengan kupon opsional) sebelum konfirmasi, lalu membayar lewat Midtrans Snap. Tamu bisa membatalkan pesanan yang belum dibayar atau mengajukan refund. Admin melihat pendapatan dan tamu yang akan datang, serta mengelola unit, kupon, pemesanan, dan refund.",
+    },
+    teknis: {
+      en: [
+        "Prices, nights, and coupon discounts are calculated on the server; the live summary in the form is only a preview, so the price can't be changed from the browser.",
+        "An overlap check on check-in/check-out dates blocks double bookings, while back-to-back stays are still allowed.",
+        "Bookings become paid only after a Midtrans notification passes sha512 signature verification.",
+        "Passwords hashed with bcrypt, CSRF protection, and separate role filters for guests and admins.",
+        "A unit that already has bookings is deactivated instead of deleted, so booking history stays intact.",
+      ],
+      id: [
+        "Harga, jumlah malam, dan potongan kupon dihitung di server; ringkasan di form hanya pratinjau, sehingga harga tidak bisa diubah dari browser.",
+        "Cek tanggal check-in/check-out yang bertumpuk mencegah pemesanan ganda, sementara menginap berurutan tetap diperbolehkan.",
+        "Pesanan baru dianggap lunas setelah notifikasi Midtrans lolos verifikasi tanda tangan sha512.",
+        "Password di-hash dengan bcrypt, proteksi CSRF, dan filter peran terpisah untuk tamu dan admin.",
+        "Unit yang sudah punya pemesanan dinonaktifkan, bukan dihapus, agar riwayat pemesanan tetap utuh.",
+      ],
+    },
+    tantangan: {
+      en: [
+        "An old endpoint let anyone change a booking's status → removed; only admins and verified payment notifications can change it now.",
+        "Payment keys were written in the code → moved to environment variables.",
+        "Coupons have a validity period and can be a percentage or a fixed amount → checked on the server every time a price is calculated.",
+      ],
+      id: [
+        "Endpoint lama membuat siapa pun bisa mengubah status pesanan → dihapus; sekarang hanya admin dan notifikasi pembayaran yang terverifikasi yang bisa mengubahnya.",
+        "Kunci pembayaran tertulis di kode → dipindah ke environment variable.",
+        "Kupon punya masa berlaku dan bisa berupa persen atau nominal tetap → dicek di server setiap kali harga dihitung.",
+      ],
+    },
+    galeri: [
+      { src: dwHome, ket: { en: "Home page", id: "Halaman utama" } },
+      { src: dwUnit, ket: { en: "Unit list with type filter (sample data)", id: "Daftar unit dengan filter jenis (data contoh)" } },
+      { src: dwBooking, ket: { en: "Booking form with live price summary", id: "Form pemesanan dengan ringkasan harga langsung" } },
     ],
   },
 
